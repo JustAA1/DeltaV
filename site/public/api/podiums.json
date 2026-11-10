@@ -2,17 +2,17 @@
   "from_year": 1980,
   "hero": {
     "year": 2026,
-    "round": 15,
-    "event_name": "Azerbaijan Grand Prix",
-    "country": "Azerbaijan",
+    "round": 20,
+    "event_name": "S\u00e3o Paulo Grand Prix",
+    "country": "Brazil",
     "podium": [
       {
         "position": 1,
-        "code": "RUS",
-        "name": "George Russell",
-        "team": "Mercedes",
-        "color": "#27F4D2",
-        "image": "/drivers/russell-george.png"
+        "code": "NOR",
+        "name": "Lando Norris",
+        "team": "McLaren",
+        "color": "#FF8000",
+        "image": "/drivers/norris-lando.png"
       },
       {
         "position": 2,
@@ -31,7 +31,7 @@
         "image": "/drivers/hadjar-isack.png"
       }
     ],
-    "key": "HAD|RUS|VER",
+    "key": "HAD|NOR|VER",
     "is_podigami": true,
     "occurrence": 1,
     "occurrence_in_year": 1,
@@ -40,9 +40,9 @@
     "last_occurred_event": null
   },
   "all_time": {
-    "total_races": 840,
-    "podigamis": 446,
-    "one_time_only": 305,
+    "total_races": 841,
+    "podigamis": 447,
+    "one_time_only": 306,
     "top_trios": [
       {
         "key": "BOT|HAM|VER",
@@ -8685,6 +8685,66 @@
         "first_year": 1980,
         "last_year": 1981,
         "last_event_name": "Austrian Grand Prix"
+      },
+      {
+        "key": "HAD|NOR|VER",
+        "count": 1,
+        "is_podigami": true,
+        "podium": [
+          {
+            "position": 1,
+            "code": "NOR",
+            "name": "Lando Norris",
+            "team": "McLaren",
+            "color": "#FF8000",
+            "image": "/drivers/norris-lando.png"
+          },
+          {
+            "position": 2,
+            "code": "VER",
+            "name": "Max Verstappen",
+            "team": "Red Bull Racing",
+            "color": "#3671C6",
+            "image": "/drivers/verstappen-max.png"
+          },
+          {
+            "position": 3,
+            "code": "HAD",
+            "name": "Isack Hadjar",
+            "team": "Red Bull Racing",
+            "color": "#3671C6",
+            "image": "/drivers/hadjar-isack.png"
+          }
+        ],
+        "drivers": [
+          {
+            "code": "NOR",
+            "name": "Lando Norris",
+            "team": "McLaren",
+            "color": "#FF8000",
+            "image": "/drivers/norris-lando.png",
+            "position": 1
+          },
+          {
+            "code": "VER",
+            "name": "Max Verstappen",
+            "team": "Red Bull Racing",
+            "color": "#3671C6",
+            "image": "/drivers/verstappen-max.png",
+            "position": 2
+          },
+          {
+            "code": "HAD",
+            "name": "Isack Hadjar",
+            "team": "Red Bull Racing",
+            "color": "#3671C6",
+            "image": "/drivers/hadjar-isack.png",
+            "position": 3
+          }
+        ],
+        "first_year": 2026,
+        "last_year": 2026,
+        "last_event_name": "S\u00e3o Paulo Grand Prix"
       },
       {
         "key": "HAD|RUS|VER",
@@ -52106,8 +52166,8 @@
       },
       {
         "decade": "2020s",
-        "races": 150,
-        "podigamis": 68,
+        "races": 151,
+        "podigamis": 69,
         "top_trios": [
           {
             "key": "BOT|HAM|VER",
@@ -53910,6 +53970,66 @@
             "first_year": 2022,
             "last_year": 2022,
             "last_event_name": "Azerbaijan Grand Prix"
+          },
+          {
+            "key": "HAD|NOR|VER",
+            "count": 1,
+            "is_podigami": true,
+            "podium": [
+              {
+                "position": 1,
+                "code": "NOR",
+                "name": "Lando Norris",
+                "team": "McLaren",
+                "color": "#FF8000",
+                "image": "/drivers/norris-lando.png"
+              },
+              {
+                "position": 2,
+                "code": "VER",
+                "name": "Max Verstappen",
+                "team": "Red Bull Racing",
+                "color": "#3671C6",
+                "image": "/drivers/verstappen-max.png"
+              },
+              {
+                "position": 3,
+                "code": "HAD",
+                "name": "Isack Hadjar",
+                "team": "Red Bull Racing",
+                "color": "#3671C6",
+                "image": "/drivers/hadjar-isack.png"
+              }
+            ],
+            "drivers": [
+              {
+                "code": "NOR",
+                "name": "Lando Norris",
+                "team": "McLaren",
+                "color": "#FF8000",
+                "image": "/drivers/norris-lando.png",
+                "position": 1
+              },
+              {
+                "code": "VER",
+                "name": "Max Verstappen",
+                "team": "Red Bull Racing",
+                "color": "#3671C6",
+                "image": "/drivers/verstappen-max.png",
+                "position": 2
+              },
+              {
+                "code": "HAD",
+                "name": "Isack Hadjar",
+                "team": "Red Bull Racing",
+                "color": "#3671C6",
+                "image": "/drivers/hadjar-isack.png",
+                "position": 3
+              }
+            ],
+            "first_year": 2026,
+            "last_year": 2026,
+            "last_event_name": "S\u00e3o Paulo Grand Prix"
           },
           {
             "key": "HAD|RUS|VER",
@@ -56377,6 +56497,45 @@
     "recent_races": [
       {
         "year": 2026,
+        "round": 20,
+        "event_name": "S\u00e3o Paulo Grand Prix",
+        "country": "Brazil",
+        "podium": [
+          {
+            "position": 1,
+            "code": "NOR",
+            "name": "Lando Norris",
+            "team": "McLaren",
+            "color": "#FF8000",
+            "image": "/drivers/norris-lando.png"
+          },
+          {
+            "position": 2,
+            "code": "VER",
+            "name": "Max Verstappen",
+            "team": "Red Bull Racing",
+            "color": "#3671C6",
+            "image": "/drivers/verstappen-max.png"
+          },
+          {
+            "position": 3,
+            "code": "HAD",
+            "name": "Isack Hadjar",
+            "team": "Red Bull Racing",
+            "color": "#3671C6",
+            "image": "/drivers/hadjar-isack.png"
+          }
+        ],
+        "key": "HAD|NOR|VER",
+        "is_podigami": true,
+        "occurrence": 1,
+        "occurrence_in_year": 1,
+        "trio_count": 1,
+        "last_occurred_year": null,
+        "last_occurred_event": null
+      },
+      {
+        "year": 2026,
         "round": 19,
         "event_name": "Mexico City Grand Prix",
         "country": "Mexico",
@@ -57505,45 +57664,6 @@
         "trio_count": 1,
         "last_occurred_year": null,
         "last_occurred_event": null
-      },
-      {
-        "year": 2025,
-        "round": 14,
-        "event_name": "Hungarian Grand Prix",
-        "country": "Hungary",
-        "podium": [
-          {
-            "position": 1,
-            "code": "NOR",
-            "name": "Lando Norris",
-            "team": "McLaren",
-            "color": "#FF8000",
-            "image": "/drivers/norris-lando.png"
-          },
-          {
-            "position": 2,
-            "code": "PIA",
-            "name": "Oscar Piastri",
-            "team": "McLaren",
-            "color": "#FF8000",
-            "image": "/drivers/piastri-oscar.png"
-          },
-          {
-            "position": 3,
-            "code": "RUS",
-            "name": "George Russell",
-            "team": "Mercedes",
-            "color": "#27F4D2",
-            "image": "/drivers/russell-george.png"
-          }
-        ],
-        "key": "NOR|PIA|RUS",
-        "is_podigami": false,
-        "occurrence": 4,
-        "occurrence_in_year": 4,
-        "trio_count": 4,
-        "last_occurred_year": 2025,
-        "last_occurred_event": "Miami Grand Prix"
       }
     ]
   },
@@ -135429,8 +135549,8 @@
     },
     "2026": {
       "year": 2026,
-      "total_races": 19,
-      "podigamis": 11,
+      "total_races": 20,
+      "podigamis": 12,
       "top_trios": [
         {
           "key": "ANT|HAM|VER",
@@ -135853,6 +135973,66 @@
           "first_year": 2026,
           "last_year": 2026,
           "last_event_name": "Italian Grand Prix"
+        },
+        {
+          "key": "HAD|NOR|VER",
+          "count": 1,
+          "is_podigami": true,
+          "podium": [
+            {
+              "position": 1,
+              "code": "NOR",
+              "name": "Lando Norris",
+              "team": "McLaren",
+              "color": "#FF8000",
+              "image": "/drivers/norris-lando.png"
+            },
+            {
+              "position": 2,
+              "code": "VER",
+              "name": "Max Verstappen",
+              "team": "Red Bull Racing",
+              "color": "#3671C6",
+              "image": "/drivers/verstappen-max.png"
+            },
+            {
+              "position": 3,
+              "code": "HAD",
+              "name": "Isack Hadjar",
+              "team": "Red Bull Racing",
+              "color": "#3671C6",
+              "image": "/drivers/hadjar-isack.png"
+            }
+          ],
+          "drivers": [
+            {
+              "code": "NOR",
+              "name": "Lando Norris",
+              "team": "McLaren",
+              "color": "#FF8000",
+              "image": "/drivers/norris-lando.png",
+              "position": 1
+            },
+            {
+              "code": "VER",
+              "name": "Max Verstappen",
+              "team": "Red Bull Racing",
+              "color": "#3671C6",
+              "image": "/drivers/verstappen-max.png",
+              "position": 2
+            },
+            {
+              "code": "HAD",
+              "name": "Isack Hadjar",
+              "team": "Red Bull Racing",
+              "color": "#3671C6",
+              "image": "/drivers/hadjar-isack.png",
+              "position": 3
+            }
+          ],
+          "first_year": 2026,
+          "last_year": 2026,
+          "last_event_name": "S\u00e3o Paulo Grand Prix"
         },
         {
           "key": "HAD|RUS|VER",
@@ -136396,6 +136576,45 @@
         }
       ],
       "races": [
+        {
+          "year": 2026,
+          "round": 20,
+          "event_name": "S\u00e3o Paulo Grand Prix",
+          "country": "Brazil",
+          "podium": [
+            {
+              "position": 1,
+              "code": "NOR",
+              "name": "Lando Norris",
+              "team": "McLaren",
+              "color": "#FF8000",
+              "image": "/drivers/norris-lando.png"
+            },
+            {
+              "position": 2,
+              "code": "VER",
+              "name": "Max Verstappen",
+              "team": "Red Bull Racing",
+              "color": "#3671C6",
+              "image": "/drivers/verstappen-max.png"
+            },
+            {
+              "position": 3,
+              "code": "HAD",
+              "name": "Isack Hadjar",
+              "team": "Red Bull Racing",
+              "color": "#3671C6",
+              "image": "/drivers/hadjar-isack.png"
+            }
+          ],
+          "key": "HAD|NOR|VER",
+          "is_podigami": true,
+          "occurrence": 1,
+          "occurrence_in_year": 1,
+          "trio_count": 1,
+          "last_occurred_year": null,
+          "last_occurred_event": null
+        },
         {
           "year": 2026,
           "round": 19,
@@ -137140,17 +137359,17 @@
       ],
       "hero": {
         "year": 2026,
-        "round": 15,
-        "event_name": "Azerbaijan Grand Prix",
-        "country": "Azerbaijan",
+        "round": 20,
+        "event_name": "S\u00e3o Paulo Grand Prix",
+        "country": "Brazil",
         "podium": [
           {
             "position": 1,
-            "code": "RUS",
-            "name": "George Russell",
-            "team": "Mercedes",
-            "color": "#27F4D2",
-            "image": "/drivers/russell-george.png"
+            "code": "NOR",
+            "name": "Lando Norris",
+            "team": "McLaren",
+            "color": "#FF8000",
+            "image": "/drivers/norris-lando.png"
           },
           {
             "position": 2,
@@ -137169,7 +137388,7 @@
             "image": "/drivers/hadjar-isack.png"
           }
         ],
-        "key": "HAD|RUS|VER",
+        "key": "HAD|NOR|VER",
         "is_podigami": true,
         "occurrence": 1,
         "occurrence_in_year": 1,
