@@ -2,36 +2,36 @@
   "from_year": 1980,
   "hero": {
     "year": 2026,
-    "round": 20,
-    "event_name": "S\u00e3o Paulo Grand Prix",
-    "country": "Brazil",
+    "round": 22,
+    "event_name": "Qatar Grand Prix",
+    "country": "Qatar",
     "podium": [
       {
         "position": 1,
-        "code": "NOR",
-        "name": "Lando Norris",
-        "team": "McLaren",
-        "color": "#FF8000",
-        "image": "/drivers/norris-lando.png"
+        "code": "ANT",
+        "name": "Andrea Kimi Antonelli",
+        "team": "Mercedes",
+        "color": "#27F4D2",
+        "image": "/drivers/antonelli-kimi.png"
       },
       {
         "position": 2,
-        "code": "VER",
-        "name": "Max Verstappen",
-        "team": "Red Bull Racing",
-        "color": "#3671C6",
-        "image": "/drivers/verstappen-max.png"
+        "code": "RUS",
+        "name": "George Russell",
+        "team": "Mercedes",
+        "color": "#27F4D2",
+        "image": "/drivers/russell-george.png"
       },
       {
         "position": 3,
-        "code": "HAD",
-        "name": "Isack Hadjar",
-        "team": "Red Bull Racing",
-        "color": "#3671C6",
-        "image": "/drivers/hadjar-isack.png"
+        "code": "PIA",
+        "name": "Oscar Piastri",
+        "team": "McLaren",
+        "color": "#FF8000",
+        "image": "/drivers/piastri-oscar.png"
       }
     ],
-    "key": "HAD|NOR|VER",
+    "key": "ANT|PIA|RUS",
     "is_podigami": true,
     "occurrence": 1,
     "occurrence_in_year": 1,
@@ -40,9 +40,9 @@
     "last_occurred_event": null
   },
   "all_time": {
-    "total_races": 841,
-    "podigamis": 447,
-    "one_time_only": 306,
+    "total_races": 843,
+    "podigamis": 448,
+    "one_time_only": 307,
     "top_trios": [
       {
         "key": "BOT|HAM|VER",
@@ -527,6 +527,66 @@
         "last_event_name": "United States Grand Prix"
       },
       {
+        "key": "NOR|PIA|VER",
+        "count": 8,
+        "is_podigami": false,
+        "podium": [
+          {
+            "position": 1,
+            "code": "VER",
+            "name": "Max Verstappen",
+            "team": "Red Bull Racing",
+            "color": "#3671C6",
+            "image": "/drivers/verstappen-max.png"
+          },
+          {
+            "position": 2,
+            "code": "NOR",
+            "name": "Lando Norris",
+            "team": "McLaren",
+            "color": "#FF8000",
+            "image": "/drivers/norris-lando.png"
+          },
+          {
+            "position": 3,
+            "code": "PIA",
+            "name": "Oscar Piastri",
+            "team": "McLaren",
+            "color": "#FF8000",
+            "image": "/drivers/piastri-oscar.png"
+          }
+        ],
+        "drivers": [
+          {
+            "code": "VER",
+            "name": "Max Verstappen",
+            "team": "Red Bull Racing",
+            "color": "#3671C6",
+            "image": "/drivers/verstappen-max.png",
+            "position": 1
+          },
+          {
+            "code": "NOR",
+            "name": "Lando Norris",
+            "team": "McLaren",
+            "color": "#FF8000",
+            "image": "/drivers/norris-lando.png",
+            "position": 2
+          },
+          {
+            "code": "PIA",
+            "name": "Oscar Piastri",
+            "team": "McLaren",
+            "color": "#FF8000",
+            "image": "/drivers/piastri-oscar.png",
+            "position": 3
+          }
+        ],
+        "first_year": 2023,
+        "last_year": 2026,
+        "last_event_name": "Las Vegas Grand Prix"
+      },
+      {
         "key": "HAM|RIC|ROS",
         "count": 8,
         "is_podigami": false,
@@ -645,66 +705,6 @@
         "first_year": 1999,
         "last_year": 2002,
         "last_event_name": "United States Grand Prix"
-      },
-      {
-        "key": "NOR|PIA|VER",
-        "count": 7,
-        "is_podigami": false,
-        "podium": [
-          {
-            "position": 1,
-            "code": "VER",
-            "name": "Max Verstappen",
-            "team": "Red Bull Racing",
-            "color": "#3671C6",
-            "image": "/drivers/verstappen-max.png"
-          },
-          {
-            "position": 2,
-            "code": "PIA",
-            "name": "Oscar Piastri",
-            "team": "McLaren",
-            "color": "#FF8000",
-            "image": "/drivers/piastri-oscar.png"
-          },
-          {
-            "position": 3,
-            "code": "NOR",
-            "name": "Lando Norris",
-            "team": "McLaren",
-            "color": "#FF8000",
-            "image": "/drivers/norris-lando.png"
-          }
-        ],
-        "drivers": [
-          {
-            "code": "VER",
-            "name": "Max Verstappen",
-            "team": "Red Bull Racing",
-            "color": "#3671C6",
-            "image": "/drivers/verstappen-max.png",
-            "position": 1
-          },
-          {
-            "code": "PIA",
-            "name": "Oscar Piastri",
-            "team": "McLaren",
-            "color": "#FF8000",
-            "image": "/drivers/piastri-oscar.png",
-            "position": 2
-          },
-          {
-            "code": "NOR",
-            "name": "Lando Norris",
-            "team": "McLaren",
-            "color": "#FF8000",
-            "image": "/drivers/norris-lando.png",
-            "position": 3
-          }
-        ],
-        "first_year": 2023,
-        "last_year": 2025,
-        "last_event_name": "Abu Dhabi Grand Prix"
       },
       {
         "key": "LEC|PER|VER",
@@ -8685,6 +8685,66 @@
         "first_year": 1980,
         "last_year": 1981,
         "last_event_name": "Austrian Grand Prix"
+      },
+      {
+        "key": "ANT|PIA|RUS",
+        "count": 1,
+        "is_podigami": true,
+        "podium": [
+          {
+            "position": 1,
+            "code": "ANT",
+            "name": "Andrea Kimi Antonelli",
+            "team": "Mercedes",
+            "color": "#27F4D2",
+            "image": "/drivers/antonelli-kimi.png"
+          },
+          {
+            "position": 2,
+            "code": "RUS",
+            "name": "George Russell",
+            "team": "Mercedes",
+            "color": "#27F4D2",
+            "image": "/drivers/russell-george.png"
+          },
+          {
+            "position": 3,
+            "code": "PIA",
+            "name": "Oscar Piastri",
+            "team": "McLaren",
+            "color": "#FF8000",
+            "image": "/drivers/piastri-oscar.png"
+          }
+        ],
+        "drivers": [
+          {
+            "code": "ANT",
+            "name": "Andrea Kimi Antonelli",
+            "team": "Mercedes",
+            "color": "#27F4D2",
+            "image": "/drivers/antonelli-kimi.png",
+            "position": 1
+          },
+          {
+            "code": "RUS",
+            "name": "George Russell",
+            "team": "Mercedes",
+            "color": "#27F4D2",
+            "image": "/drivers/russell-george.png",
+            "position": 2
+          },
+          {
+            "code": "PIA",
+            "name": "Oscar Piastri",
+            "team": "McLaren",
+            "color": "#FF8000",
+            "image": "/drivers/piastri-oscar.png",
+            "position": 3
+          }
+        ],
+        "first_year": 2026,
+        "last_year": 2026,
+        "last_event_name": "Qatar Grand Prix"
       },
       {
         "key": "HAD|NOR|VER",
@@ -52166,8 +52226,8 @@
       },
       {
         "decade": "2020s",
-        "races": 151,
-        "podigamis": 69,
+        "races": 153,
+        "podigamis": 70,
         "top_trios": [
           {
             "key": "BOT|HAM|VER",
@@ -52231,7 +52291,7 @@
           },
           {
             "key": "NOR|PIA|VER",
-            "count": 7,
+            "count": 8,
             "is_podigami": false,
             "podium": [
               {
@@ -52244,19 +52304,19 @@
               },
               {
                 "position": 2,
-                "code": "PIA",
-                "name": "Oscar Piastri",
-                "team": "McLaren",
-                "color": "#FF8000",
-                "image": "/drivers/piastri-oscar.png"
-              },
-              {
-                "position": 3,
                 "code": "NOR",
                 "name": "Lando Norris",
                 "team": "McLaren",
                 "color": "#FF8000",
                 "image": "/drivers/norris-lando.png"
+              },
+              {
+                "position": 3,
+                "code": "PIA",
+                "name": "Oscar Piastri",
+                "team": "McLaren",
+                "color": "#FF8000",
+                "image": "/drivers/piastri-oscar.png"
               }
             ],
             "drivers": [
@@ -52269,25 +52329,25 @@
                 "position": 1
               },
               {
-                "code": "PIA",
-                "name": "Oscar Piastri",
-                "team": "McLaren",
-                "color": "#FF8000",
-                "image": "/drivers/piastri-oscar.png",
-                "position": 2
-              },
-              {
                 "code": "NOR",
                 "name": "Lando Norris",
                 "team": "McLaren",
                 "color": "#FF8000",
                 "image": "/drivers/norris-lando.png",
+                "position": 2
+              },
+              {
+                "code": "PIA",
+                "name": "Oscar Piastri",
+                "team": "McLaren",
+                "color": "#FF8000",
+                "image": "/drivers/piastri-oscar.png",
                 "position": 3
               }
             ],
             "first_year": 2023,
-            "last_year": 2025,
-            "last_event_name": "Abu Dhabi Grand Prix"
+            "last_year": 2026,
+            "last_event_name": "Las Vegas Grand Prix"
           },
           {
             "key": "LEC|PER|VER",
@@ -52413,7 +52473,7 @@
           },
           {
             "key": "NOR|PIA|VER",
-            "count": 7,
+            "count": 8,
             "is_podigami": false,
             "podium": [
               {
@@ -52426,19 +52486,19 @@
               },
               {
                 "position": 2,
-                "code": "PIA",
-                "name": "Oscar Piastri",
-                "team": "McLaren",
-                "color": "#FF8000",
-                "image": "/drivers/piastri-oscar.png"
-              },
-              {
-                "position": 3,
                 "code": "NOR",
                 "name": "Lando Norris",
                 "team": "McLaren",
                 "color": "#FF8000",
                 "image": "/drivers/norris-lando.png"
+              },
+              {
+                "position": 3,
+                "code": "PIA",
+                "name": "Oscar Piastri",
+                "team": "McLaren",
+                "color": "#FF8000",
+                "image": "/drivers/piastri-oscar.png"
               }
             ],
             "drivers": [
@@ -52451,25 +52511,25 @@
                 "position": 1
               },
               {
-                "code": "PIA",
-                "name": "Oscar Piastri",
-                "team": "McLaren",
-                "color": "#FF8000",
-                "image": "/drivers/piastri-oscar.png",
-                "position": 2
-              },
-              {
                 "code": "NOR",
                 "name": "Lando Norris",
                 "team": "McLaren",
                 "color": "#FF8000",
                 "image": "/drivers/norris-lando.png",
+                "position": 2
+              },
+              {
+                "code": "PIA",
+                "name": "Oscar Piastri",
+                "team": "McLaren",
+                "color": "#FF8000",
+                "image": "/drivers/piastri-oscar.png",
                 "position": 3
               }
             ],
             "first_year": 2023,
-            "last_year": 2025,
-            "last_event_name": "Abu Dhabi Grand Prix"
+            "last_year": 2026,
+            "last_event_name": "Las Vegas Grand Prix"
           },
           {
             "key": "LEC|PER|VER",
@@ -53970,6 +54030,66 @@
             "first_year": 2022,
             "last_year": 2022,
             "last_event_name": "Azerbaijan Grand Prix"
+          },
+          {
+            "key": "ANT|PIA|RUS",
+            "count": 1,
+            "is_podigami": true,
+            "podium": [
+              {
+                "position": 1,
+                "code": "ANT",
+                "name": "Andrea Kimi Antonelli",
+                "team": "Mercedes",
+                "color": "#27F4D2",
+                "image": "/drivers/antonelli-kimi.png"
+              },
+              {
+                "position": 2,
+                "code": "RUS",
+                "name": "George Russell",
+                "team": "Mercedes",
+                "color": "#27F4D2",
+                "image": "/drivers/russell-george.png"
+              },
+              {
+                "position": 3,
+                "code": "PIA",
+                "name": "Oscar Piastri",
+                "team": "McLaren",
+                "color": "#FF8000",
+                "image": "/drivers/piastri-oscar.png"
+              }
+            ],
+            "drivers": [
+              {
+                "code": "ANT",
+                "name": "Andrea Kimi Antonelli",
+                "team": "Mercedes",
+                "color": "#27F4D2",
+                "image": "/drivers/antonelli-kimi.png",
+                "position": 1
+              },
+              {
+                "code": "RUS",
+                "name": "George Russell",
+                "team": "Mercedes",
+                "color": "#27F4D2",
+                "image": "/drivers/russell-george.png",
+                "position": 2
+              },
+              {
+                "code": "PIA",
+                "name": "Oscar Piastri",
+                "team": "McLaren",
+                "color": "#FF8000",
+                "image": "/drivers/piastri-oscar.png",
+                "position": 3
+              }
+            ],
+            "first_year": 2026,
+            "last_year": 2026,
+            "last_event_name": "Qatar Grand Prix"
           },
           {
             "key": "HAD|NOR|VER",
@@ -56497,6 +56617,84 @@
     "recent_races": [
       {
         "year": 2026,
+        "round": 22,
+        "event_name": "Qatar Grand Prix",
+        "country": "Qatar",
+        "podium": [
+          {
+            "position": 1,
+            "code": "ANT",
+            "name": "Andrea Kimi Antonelli",
+            "team": "Mercedes",
+            "color": "#27F4D2",
+            "image": "/drivers/antonelli-kimi.png"
+          },
+          {
+            "position": 2,
+            "code": "RUS",
+            "name": "George Russell",
+            "team": "Mercedes",
+            "color": "#27F4D2",
+            "image": "/drivers/russell-george.png"
+          },
+          {
+            "position": 3,
+            "code": "PIA",
+            "name": "Oscar Piastri",
+            "team": "McLaren",
+            "color": "#FF8000",
+            "image": "/drivers/piastri-oscar.png"
+          }
+        ],
+        "key": "ANT|PIA|RUS",
+        "is_podigami": true,
+        "occurrence": 1,
+        "occurrence_in_year": 1,
+        "trio_count": 1,
+        "last_occurred_year": null,
+        "last_occurred_event": null
+      },
+      {
+        "year": 2026,
+        "round": 21,
+        "event_name": "Las Vegas Grand Prix",
+        "country": "United States",
+        "podium": [
+          {
+            "position": 1,
+            "code": "VER",
+            "name": "Max Verstappen",
+            "team": "Red Bull Racing",
+            "color": "#3671C6",
+            "image": "/drivers/verstappen-max.png"
+          },
+          {
+            "position": 2,
+            "code": "NOR",
+            "name": "Lando Norris",
+            "team": "McLaren",
+            "color": "#FF8000",
+            "image": "/drivers/norris-lando.png"
+          },
+          {
+            "position": 3,
+            "code": "PIA",
+            "name": "Oscar Piastri",
+            "team": "McLaren",
+            "color": "#FF8000",
+            "image": "/drivers/piastri-oscar.png"
+          }
+        ],
+        "key": "NOR|PIA|VER",
+        "is_podigami": false,
+        "occurrence": 8,
+        "occurrence_in_year": 1,
+        "trio_count": 8,
+        "last_occurred_year": 2025,
+        "last_occurred_event": "Abu Dhabi Grand Prix"
+      },
+      {
+        "year": 2026,
         "round": 20,
         "event_name": "S\u00e3o Paulo Grand Prix",
         "country": "Brazil",
@@ -57310,7 +57508,7 @@
         "is_podigami": false,
         "occurrence": 7,
         "occurrence_in_year": 4,
-        "trio_count": 7,
+        "trio_count": 8,
         "last_occurred_year": 2025,
         "last_occurred_event": "Italian Grand Prix"
       },
@@ -57580,84 +57778,6 @@
           }
         ],
         "key": "RUS|SAI|VER",
-        "is_podigami": true,
-        "occurrence": 1,
-        "occurrence_in_year": 1,
-        "trio_count": 1,
-        "last_occurred_year": null,
-        "last_occurred_event": null
-      },
-      {
-        "year": 2025,
-        "round": 16,
-        "event_name": "Italian Grand Prix",
-        "country": "Italy",
-        "podium": [
-          {
-            "position": 1,
-            "code": "VER",
-            "name": "Max Verstappen",
-            "team": "Red Bull Racing",
-            "color": "#3671C6",
-            "image": "/drivers/verstappen-max.png"
-          },
-          {
-            "position": 2,
-            "code": "NOR",
-            "name": "Lando Norris",
-            "team": "McLaren",
-            "color": "#FF8000",
-            "image": "/drivers/norris-lando.png"
-          },
-          {
-            "position": 3,
-            "code": "PIA",
-            "name": "Oscar Piastri",
-            "team": "McLaren",
-            "color": "#FF8000",
-            "image": "/drivers/piastri-oscar.png"
-          }
-        ],
-        "key": "NOR|PIA|VER",
-        "is_podigami": false,
-        "occurrence": 6,
-        "occurrence_in_year": 3,
-        "trio_count": 7,
-        "last_occurred_year": 2025,
-        "last_occurred_event": "Emilia Romagna Grand Prix"
-      },
-      {
-        "year": 2025,
-        "round": 15,
-        "event_name": "Dutch Grand Prix",
-        "country": "Netherlands",
-        "podium": [
-          {
-            "position": 1,
-            "code": "PIA",
-            "name": "Oscar Piastri",
-            "team": "McLaren",
-            "color": "#FF8000",
-            "image": "/drivers/piastri-oscar.png"
-          },
-          {
-            "position": 2,
-            "code": "VER",
-            "name": "Max Verstappen",
-            "team": "Red Bull Racing",
-            "color": "#3671C6",
-            "image": "/drivers/verstappen-max.png"
-          },
-          {
-            "position": 3,
-            "code": "HAD",
-            "name": "Isack Hadjar",
-            "team": "Racing Bulls",
-            "color": "#6692FF",
-            "image": "/drivers/hadjar-isack.png"
-          }
-        ],
-        "key": "HAD|PIA|VER",
         "is_podigami": true,
         "occurrence": 1,
         "occurrence_in_year": 1,
@@ -130746,7 +130866,7 @@
           "is_podigami": false,
           "occurrence": 2,
           "occurrence_in_year": 2,
-          "trio_count": 7,
+          "trio_count": 8,
           "last_occurred_year": 2023,
           "last_occurred_event": "Japanese Grand Prix"
         },
@@ -130785,7 +130905,7 @@
           "is_podigami": true,
           "occurrence": 1,
           "occurrence_in_year": 1,
-          "trio_count": 7,
+          "trio_count": 8,
           "last_occurred_year": null,
           "last_occurred_event": null
         },
@@ -132953,7 +133073,7 @@
           "is_podigami": false,
           "occurrence": 3,
           "occurrence_in_year": 1,
-          "trio_count": 7,
+          "trio_count": 8,
           "last_occurred_year": 2023,
           "last_occurred_event": "Qatar Grand Prix"
         },
@@ -134605,7 +134725,7 @@
           "is_podigami": false,
           "occurrence": 7,
           "occurrence_in_year": 4,
-          "trio_count": 7,
+          "trio_count": 8,
           "last_occurred_year": 2025,
           "last_occurred_event": "Italian Grand Prix"
         },
@@ -134917,7 +135037,7 @@
           "is_podigami": false,
           "occurrence": 6,
           "occurrence_in_year": 3,
-          "trio_count": 7,
+          "trio_count": 8,
           "last_occurred_year": 2025,
           "last_occurred_event": "Emilia Romagna Grand Prix"
         },
@@ -135268,7 +135388,7 @@
           "is_podigami": false,
           "occurrence": 5,
           "occurrence_in_year": 2,
-          "trio_count": 7,
+          "trio_count": 8,
           "last_occurred_year": 2025,
           "last_occurred_event": "Japanese Grand Prix"
         },
@@ -135424,7 +135544,7 @@
           "is_podigami": false,
           "occurrence": 4,
           "occurrence_in_year": 1,
-          "trio_count": 7,
+          "trio_count": 8,
           "last_occurred_year": 2024,
           "last_occurred_event": "Singapore Grand Prix"
         },
@@ -135549,8 +135669,8 @@
     },
     "2026": {
       "year": 2026,
-      "total_races": 20,
-      "podigamis": 12,
+      "total_races": 22,
+      "podigamis": 13,
       "top_trios": [
         {
           "key": "ANT|HAM|VER",
@@ -135973,6 +136093,126 @@
           "first_year": 2026,
           "last_year": 2026,
           "last_event_name": "Italian Grand Prix"
+        },
+        {
+          "key": "ANT|PIA|RUS",
+          "count": 1,
+          "is_podigami": true,
+          "podium": [
+            {
+              "position": 1,
+              "code": "ANT",
+              "name": "Andrea Kimi Antonelli",
+              "team": "Mercedes",
+              "color": "#27F4D2",
+              "image": "/drivers/antonelli-kimi.png"
+            },
+            {
+              "position": 2,
+              "code": "RUS",
+              "name": "George Russell",
+              "team": "Mercedes",
+              "color": "#27F4D2",
+              "image": "/drivers/russell-george.png"
+            },
+            {
+              "position": 3,
+              "code": "PIA",
+              "name": "Oscar Piastri",
+              "team": "McLaren",
+              "color": "#FF8000",
+              "image": "/drivers/piastri-oscar.png"
+            }
+          ],
+          "drivers": [
+            {
+              "code": "ANT",
+              "name": "Andrea Kimi Antonelli",
+              "team": "Mercedes",
+              "color": "#27F4D2",
+              "image": "/drivers/antonelli-kimi.png",
+              "position": 1
+            },
+            {
+              "code": "RUS",
+              "name": "George Russell",
+              "team": "Mercedes",
+              "color": "#27F4D2",
+              "image": "/drivers/russell-george.png",
+              "position": 2
+            },
+            {
+              "code": "PIA",
+              "name": "Oscar Piastri",
+              "team": "McLaren",
+              "color": "#FF8000",
+              "image": "/drivers/piastri-oscar.png",
+              "position": 3
+            }
+          ],
+          "first_year": 2026,
+          "last_year": 2026,
+          "last_event_name": "Qatar Grand Prix"
+        },
+        {
+          "key": "NOR|PIA|VER",
+          "count": 1,
+          "is_podigami": false,
+          "podium": [
+            {
+              "position": 1,
+              "code": "VER",
+              "name": "Max Verstappen",
+              "team": "Red Bull Racing",
+              "color": "#3671C6",
+              "image": "/drivers/verstappen-max.png"
+            },
+            {
+              "position": 2,
+              "code": "NOR",
+              "name": "Lando Norris",
+              "team": "McLaren",
+              "color": "#FF8000",
+              "image": "/drivers/norris-lando.png"
+            },
+            {
+              "position": 3,
+              "code": "PIA",
+              "name": "Oscar Piastri",
+              "team": "McLaren",
+              "color": "#FF8000",
+              "image": "/drivers/piastri-oscar.png"
+            }
+          ],
+          "drivers": [
+            {
+              "code": "VER",
+              "name": "Max Verstappen",
+              "team": "Red Bull Racing",
+              "color": "#3671C6",
+              "image": "/drivers/verstappen-max.png",
+              "position": 1
+            },
+            {
+              "code": "NOR",
+              "name": "Lando Norris",
+              "team": "McLaren",
+              "color": "#FF8000",
+              "image": "/drivers/norris-lando.png",
+              "position": 2
+            },
+            {
+              "code": "PIA",
+              "name": "Oscar Piastri",
+              "team": "McLaren",
+              "color": "#FF8000",
+              "image": "/drivers/piastri-oscar.png",
+              "position": 3
+            }
+          ],
+          "first_year": 2026,
+          "last_year": 2026,
+          "last_event_name": "Las Vegas Grand Prix"
         },
         {
           "key": "HAD|NOR|VER",
@@ -136576,6 +136816,84 @@
         }
       ],
       "races": [
+        {
+          "year": 2026,
+          "round": 22,
+          "event_name": "Qatar Grand Prix",
+          "country": "Qatar",
+          "podium": [
+            {
+              "position": 1,
+              "code": "ANT",
+              "name": "Andrea Kimi Antonelli",
+              "team": "Mercedes",
+              "color": "#27F4D2",
+              "image": "/drivers/antonelli-kimi.png"
+            },
+            {
+              "position": 2,
+              "code": "RUS",
+              "name": "George Russell",
+              "team": "Mercedes",
+              "color": "#27F4D2",
+              "image": "/drivers/russell-george.png"
+            },
+            {
+              "position": 3,
+              "code": "PIA",
+              "name": "Oscar Piastri",
+              "team": "McLaren",
+              "color": "#FF8000",
+              "image": "/drivers/piastri-oscar.png"
+            }
+          ],
+          "key": "ANT|PIA|RUS",
+          "is_podigami": true,
+          "occurrence": 1,
+          "occurrence_in_year": 1,
+          "trio_count": 1,
+          "last_occurred_year": null,
+          "last_occurred_event": null
+        },
+        {
+          "year": 2026,
+          "round": 21,
+          "event_name": "Las Vegas Grand Prix",
+          "country": "United States",
+          "podium": [
+            {
+              "position": 1,
+              "code": "VER",
+              "name": "Max Verstappen",
+              "team": "Red Bull Racing",
+              "color": "#3671C6",
+              "image": "/drivers/verstappen-max.png"
+            },
+            {
+              "position": 2,
+              "code": "NOR",
+              "name": "Lando Norris",
+              "team": "McLaren",
+              "color": "#FF8000",
+              "image": "/drivers/norris-lando.png"
+            },
+            {
+              "position": 3,
+              "code": "PIA",
+              "name": "Oscar Piastri",
+              "team": "McLaren",
+              "color": "#FF8000",
+              "image": "/drivers/piastri-oscar.png"
+            }
+          ],
+          "key": "NOR|PIA|VER",
+          "is_podigami": false,
+          "occurrence": 8,
+          "occurrence_in_year": 1,
+          "trio_count": 8,
+          "last_occurred_year": 2025,
+          "last_occurred_event": "Abu Dhabi Grand Prix"
+        },
         {
           "year": 2026,
           "round": 20,
@@ -137359,36 +137677,36 @@
       ],
       "hero": {
         "year": 2026,
-        "round": 20,
-        "event_name": "S\u00e3o Paulo Grand Prix",
-        "country": "Brazil",
+        "round": 22,
+        "event_name": "Qatar Grand Prix",
+        "country": "Qatar",
         "podium": [
           {
             "position": 1,
-            "code": "NOR",
-            "name": "Lando Norris",
-            "team": "McLaren",
-            "color": "#FF8000",
-            "image": "/drivers/norris-lando.png"
+            "code": "ANT",
+            "name": "Andrea Kimi Antonelli",
+            "team": "Mercedes",
+            "color": "#27F4D2",
+            "image": "/drivers/antonelli-kimi.png"
           },
           {
             "position": 2,
-            "code": "VER",
-            "name": "Max Verstappen",
-            "team": "Red Bull Racing",
-            "color": "#3671C6",
-            "image": "/drivers/verstappen-max.png"
+            "code": "RUS",
+            "name": "George Russell",
+            "team": "Mercedes",
+            "color": "#27F4D2",
+            "image": "/drivers/russell-george.png"
           },
           {
             "position": 3,
-            "code": "HAD",
-            "name": "Isack Hadjar",
-            "team": "Red Bull Racing",
-            "color": "#3671C6",
-            "image": "/drivers/hadjar-isack.png"
+            "code": "PIA",
+            "name": "Oscar Piastri",
+            "team": "McLaren",
+            "color": "#FF8000",
+            "image": "/drivers/piastri-oscar.png"
           }
         ],
-        "key": "HAD|NOR|VER",
+        "key": "ANT|PIA|RUS",
         "is_podigami": true,
         "occurrence": 1,
         "occurrence_in_year": 1,
