@@ -362,6 +362,23 @@ def ingest_season(year: int, max_round: int | None = None) -> pd.DataFrame:
     return pd.DataFrame(all_rows) if all_rows else pd.DataFrame()
 
 
+def _unify_current_season_driver_names(df: pd.DataFrame) -> pd.DataFrame:
+    """Give each current-season driver the name from their earliest round.
+
+    Jolpica-F1 fallback results use full legal / accented names ("Andrea Kimi
+    Antonelli", "Sergio Pérez") that differ from live timing's earlier rounds.
+    """
+    season = df["year"] == CURRENT_SEASON
+    names = df.loc[season & df["driver_name"].fillna("").ne(""), ["round", "driver_code", "driver_name"]]
+    if names.empty:
+        return df
+    first_name = names.sort_values("round", kind="stable").groupby("driver_code")["driver_name"].first()
+    df = df.copy()
+    mapped = df.loc[season, "driver_code"].map(first_name)
+    df.loc[season, "driver_name"] = mapped.fillna(df.loc[season, "driver_name"])
+    return df
+
+
 def ingest(
     seasons: list[int] | None = None,
     current_season_only: bool = False,
@@ -400,6 +417,7 @@ def ingest(
             subset=["year", "round", "session", "driver_code"],
             keep="last",
         )
+    combined = _unify_current_season_driver_names(combined)
     combined.to_parquet(PARQUET_PATH, index=False)
     logger.info("Wrote %d rows to %s", len(combined), PARQUET_PATH)
     return combined
