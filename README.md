@@ -1,53 +1,29 @@
 # DeltaV
 
-Formula 1 championship standings, race replays, podium history, and “What If?” alternate standings.
+Formula 1 championships replayed round by round, rewritten with “What If?”, and every podium trio since 1950.
 
+| Folder      | Role                                                      |
+| ----------- | --------------------------------------------------------- |
+| `site/`     | React (Vite) site, fully static, hosted on **Vercel**     |
+| `pipeline/` | Python scripts that fetch results and write `site/public/data/` |
 
-| Folder      | Role                                             |
-| ----------- | ------------------------------------------------ |
-| `site/`     | React (Vite) UI — host on **Vercel**             |
-| `api/`      | FastAPI — **local only** (What If compute)       |
-| `pipeline/` | Ingest, leaderboards, replays, podigami, sync |
+There is no server. The browser downloads one small results file per season and does all the scoring itself.
 
+## Features
 
----
+- **Standings**: championship chart and timing tower for drivers and constructors, 1980–2026. Press play or drag to any round. Also **Formula 1.5** (midfield only, 2021–2026) and **Reversed** (finishing order flipped, retirements excluded).
+- **What If?**: remove any drivers or teams, use another season’s points system, reverse the results, or combine them, for any season since 1980.
+- **Podigami**: which three-driver podiums have happened, from 1950 on. Pick a driver to see a grid of every trio, or browse first-time trios by decade and year. Inspired by [NFL Scorigami](https://www.youtube.com/watch?v=9l5C8cGMueY).
+- **Shareable links**: the address always describes what is on screen.
 
-## Site features
+### Podium rules
 
-- **Leaderboard** — Progressive drivers’ / constructors’ championship chart (1980–2026), plus **Formula 1.5** (midfield-only, 2021–2026) and **Reversed** (classified finishing order flipped; DNFs excluded).
-- **Replays** — Track-map playback of completed 2026 races:
-  - Play/pause, scrubber, and speed controls (1×–20×)
-  - Live running order with gaps, tyre compounds, and pit counts
-  - Race-control feed and per-driver overlays (stints, grid→live delta)
-- **Podigami** — Unique podium combinations across F1 history (recent, yearly + all-time stats). Heavily inspired by [NFL Scorigami](https://www.youtube.com/watch?v=9l5C8cGMueY) with tracking first-time outcomes.
-- **What If?** — Guided scenarios:
-  - *Remove from grid* — e.g. “What if Mercedes didn’t race in 2026?”
-  - *Swap points system* — e.g. “What if 2021 had the points system from 2007?”
-  - Currently, the defaults (Mercedes 2026 / 2021←2007) work on the live site as they are in static JSON, however, custom scenarios need the local API and can only be accessed when running the site locally.
-
-Precomputed JSON lives in `site/public/api/` so the public site stays static.
-
----
-
-
+- Finishing order is ignored. A podigami counts in the race where the trio first happened.
+- Cars shared by several drivers (1950s) count every trio of three different people, one per step.
+- The Indianapolis 500 counts from 1950 to 1960, when it was a championship round.
+- 1983 Brazil has no trio: second place was left vacant after Keke Rosberg’s disqualification.
 
 ## Run locally
-
-You will need two terminals: the API (to compute alternate standings) and the Vite site (proxies `/api/what-if` and `/api/health` to it).
-
-### 1. API
-
-```bash
-cd api
-python3 -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-python -m pip install -r requirements.txt
-python -m uvicorn app:app --reload --port 8000
-```
-
-Leave this running. Health check: [http://127.0.0.1:8000/api/health](http://127.0.0.1:8000/api/health)
-
-### 2. Site
 
 ```bash
 cd site
@@ -55,22 +31,30 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173) → **What If?** → change year / team / points years → **View alternate standings**.
+Checks: `npm test`, `npm run lint`, `npm run build`.
 
----
-
-
-
-## Pipeline
-
-Refresh static site data from FastF1 (leaderboards, Formula 1.5, replays, podigami, hosted What If defaults):
+## Update the data
 
 ```bash
 cd pipeline
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python precompute.py
+python precompute.py --current-only
 ```
 
-Useful flags: `--skip-ingest`, `--skip-assets`, `--skip-replays`, `--current-only`, `--max-round N`.
+Leave out `--current-only` to ingest every season. Other flags: `--skip-ingest`, `--skip-assets`, `--max-round N`. Commit the changes in `site/public/data/` to publish them.
+
+`pipeline/static/` holds results that never change (1950–1979 podiums, formula1.com race ids).
+
+## Deploy
+
+On Vercel, set the root directory to `site`. Link previews use the production domain Vercel provides at build time; on another host, set `SITE_URL` (for example `https://example.com`) when building.
+
+## How scoring works
+
+`site/src/engine/scoring.ts` computes every view from the raw results, so all of them follow the same rules:
+
+- Races where nobody was removed keep their official points, including half and double points.
+- After a removal, everyone behind moves up and is rescored. Fastest-lap points (2019–2024) stay with the driver who earned them.
+- Dropped scores (1980–1990) and championship exclusions are applied.

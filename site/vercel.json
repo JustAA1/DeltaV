@@ -1,14 +1,11 @@
 {
   "headers": [
     {
-      "source": "/api/(.*)\\.json",
+      "source": "/data/(.*)\\.json",
       "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=300, stale-while-revalidate=86400"
-        }
+        { "key": "Cache-Control", "value": "public, max-age=300, stale-while-revalidate=86400" }
       ]
     }
   ],
-  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }]
+  "rewrites": [{ "source": "/((?!data/).*)", "destination": "/index.html" }]
 }

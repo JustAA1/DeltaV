@@ -12,9 +12,12 @@ from typing import Any
 
 import requests
 
-from config import CURRENT_SEASON, LEADERBOARD_SEASONS, OUTPUTS_DIR
+from config import CURRENT_SEASON
 
 logger = logging.getLogger(__name__)
+
+# Committed: race ids never change once a season is over.
+CACHE_PATH = Path(__file__).resolve().parent / "static" / "f1_race_ids.json"
 
 UA = {"User-Agent": "DeltaV/1.0 (https://github.com; race-result links)"}
 RESULTS_INDEX = "https://www.formula1.com/en/results/{year}/races"
@@ -54,6 +57,7 @@ SLUG_HINTS: dict[str, tuple[str, ...]] = {
     "mexico": ("mexico", "mexican"),
     "miami": ("miami",),
     "monaco": ("monaco",),
+    "morocco": ("moroccan", "morocco"),
     "netherlands": ("dutch", "netherlands"),
     "pacific": ("pacific",),
     "portugal": ("portuguese", "portugal"),
@@ -152,60 +156,25 @@ def match_official_results(
     return results
 
 
-def attach_official_results(
-    leaderboard: dict[str, Any],
-    *,
-    cache_path: Path | None = None,
-    refresh_current: bool = True,
-) -> dict[str, Any]:
-    """Add ``official_results`` to each season using formula1.com race IDs."""
-    cache_path = cache_path or Path(OUTPUTS_DIR) / "f1_results_index.json"
+def official_links(year: int, race_names: dict[int, str]) -> dict[int, str]:
+    """round -> formula1.com race-result URL. Seasons are cached once complete."""
     cache: dict[str, list[list[str]]] = {}
-    if cache_path.is_file():
+    if CACHE_PATH.is_file():
+        cache = json.loads(CACHE_PATH.read_text(encoding="utf-8"))
+    key = str(year)
+    pairs = cache.get(key, [])
+    if len(pairs) < len(race_names) or (year == CURRENT_SEASON and not pairs):
         try:
-            raw = json.loads(cache_path.read_text(encoding="utf-8"))
-            cache = {str(k): v for k, v in (raw.get("seasons") or raw).items()}
-        except (OSError, json.JSONDecodeError, AttributeError):
-            cache = {}
-
-    seasons = leaderboard.get("seasons") or {}
-    years = sorted(int(y) for y in seasons if str(y).isdigit() and int(y) in LEADERBOARD_SEASONS)
-    for year in years:
-        key = str(year)
-        need_fetch = key not in cache or (refresh_current and year == CURRENT_SEASON)
-        if need_fetch:
-            try:
-                pairs = fetch_season_index(year)
-                cache[key] = [[rid, slug] for rid, slug in pairs]
-                logger.info("F1.com results index %d: %d races", year, len(pairs))
-                time.sleep(0.2)
-            except Exception as exc:
-                logger.warning("F1.com results index %d failed: %s", year, exc)
-                pairs = [(a, b) for a, b in cache.get(key, [])]
-        else:
-            pairs = [(a, b) for a, b in cache.get(key, [])]
-        lb = seasons[key]
-        lb["official_results"] = match_official_results(
-            year,
-            lb.get("race_names") or {},
-            list(lb.get("rounds") or []),
-            pairs,
-        )
-
-    cache_path.parent.mkdir(parents=True, exist_ok=True)
-    cache_path.write_text(json.dumps({"seasons": cache}, indent=2), encoding="utf-8")
-    return leaderboard
-
-
-if __name__ == "__main__":
-    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
-    import argparse
-
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--leaderboard", type=str, default=None)
-    args = parser.parse_args()
-    path = Path(args.leaderboard or Path(OUTPUTS_DIR) / "leaderboard.json")
-    data = json.loads(path.read_text(encoding="utf-8"))
-    attach_official_results(data, refresh_current=True)
-    path.write_text(json.dumps(data, indent=2), encoding="utf-8")
-    logger.info("Updated official_results in %s", path)
+            fetched = [list(p) for p in fetch_season_index(year)]
+            time.sleep(0.3)
+            if fetched and fetched != pairs:
+                pairs = cache[key] = fetched
+                CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
+                CACHE_PATH.write_text(
+                    json.dumps(cache, separators=(",", ":"), sort_keys=True), encoding="utf-8"
+                )
+        except Exception as exc:
+            logger.warning("F1.com results index %d failed: %s", year, exc)
+    names = {str(r): n for r, n in race_names.items()}
+    rows = match_official_results(year, names, sorted(race_names), [(a, b) for a, b in pairs])
+    return {int(r["round"]): str(r["url"]) for r in rows}
