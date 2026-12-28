@@ -1,4 +1,4 @@
-"""CLI entrypoint: ingest -> leaderboards -> replays -> sync (incl. Merc What If)."""
+"""Refresh everything the site shows: driver photos -> race results -> site/public/data."""
 
 from __future__ import annotations
 
@@ -11,119 +11,39 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(mess
 logger = logging.getLogger(__name__)
 
 
-def _has_real_data() -> bool:
-    from ingest import load_sessions
-
-    sessions = load_sessions()
-    return not sessions.empty
-
-
-def _step(n: int, total: int, label: str) -> None:
-    logger.info("─── [%d/%d] %s ───", n, total, label)
-
-
-def _finish_outputs() -> None:
-    """Ensure podigami + site/public/api are up to date after any output write."""
-    try:
-        from ingest import load_sessions
-        from podigami import write_podigami
-
-        sessions = load_sessions()
-        if not sessions.empty:
-            write_podigami(sessions)
-        else:
-            logger.warning("No sessions for podigami; skipping")
-    except Exception as exc:
-        logger.warning("Podigami refresh failed: %s", exc)
-
-    from sync_site_api import sync_site_api
-
-    sync_site_api()
-
-
 def main() -> int:
-    parser = argparse.ArgumentParser(description="DeltaV precompute pipeline")
-    parser.add_argument("--skip-ingest", action="store_true", help="Skip FastF1 ingest")
-    parser.add_argument("--skip-assets", action="store_true", help="Skip headshot/logo refresh")
-    parser.add_argument("--skip-replays", action="store_true", help="Skip race-replay telemetry build")
-    parser.add_argument("--current-only", action="store_true", help="Ingest current season only")
-    parser.add_argument("--max-round", type=int, default=None, help="Max round for 2026 ingest")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--skip-ingest", action="store_true", help="Use the results already on disk")
+    parser.add_argument("--skip-assets", action="store_true", help="Skip the driver photo refresh")
+    parser.add_argument("--current-only", action="store_true", help="Ingest the current season only")
+    parser.add_argument("--max-round", type=int, default=None, help="Last round of 2026 to ingest")
     args = parser.parse_args()
     started = time.monotonic()
 
-    total_steps = 5
-    step = 0
+    from export_site import export_site
+    from ingest import ingest, load_sessions
 
-    step += 1
-    _step(step, total_steps, "Driver assets (headshots / logos)")
-    if args.skip_assets:
-        logger.info("Skipped (--skip-assets)")
-    else:
+    if not args.skip_assets:
+        logger.info("Driver photos")
         from assets import build_drivers_json
 
         build_drivers_json(use_openf1=True)
 
-    step += 1
-    _step(step, total_steps, "Ingest race data")
     if not args.skip_ingest:
-        from ingest import ingest, load_sessions
-
+        logger.info("Race results")
         try:
-            df = ingest(current_season_only=args.current_only, max_round_2026=args.max_round)
-            if df.empty and not _has_real_data():
-                logger.error("Ingest returned no data and no cached parquet exists")
-                return 1
+            ingest(current_season_only=args.current_only, max_round_2026=args.max_round)
         except Exception as exc:
-            logger.error("Ingest failed: %s", exc)
-            if not _has_real_data():
-                return 1
-            logger.info("Continuing with existing parquet data")
-    else:
-        from ingest import load_sessions
-
-        logger.info("Skipped (--skip-ingest)")
-        if load_sessions().empty:
-            logger.error("No parquet data — run ingest first")
-            return 1
-
-    step += 1
-    _step(step, total_steps, "Leaderboards (+ Formula 1.5 + Reversed)")
-    from ingest import load_sessions
-    from leaderboard import write_leaderboards
+            logger.error("Ingest failed, using the results already on disk: %s", exc)
 
     sessions = load_sessions()
     if sessions.empty:
-        logger.error("Cannot build leaderboards without session data")
-        return 1
-    try:
-        write_leaderboards(sessions)
-    except Exception as exc:
-        logger.error("Leaderboard build failed: %s", exc)
+        logger.error("No race results on disk. Run without --skip-ingest first.")
         return 1
 
-    step += 1
-    _step(step, total_steps, "Race replays (telemetry)")
-    if args.skip_replays:
-        logger.info("Skipped (--skip-replays)")
-    else:
-        try:
-            from config import CURRENT_SEASON
-            from replays import build_replays
-
-            # Completed races only when --max-round is set; otherwise try the calendar.
-            replay_rounds = None
-            if args.max_round is not None:
-                replay_rounds = list(range(1, args.max_round + 1))
-            build_replays(CURRENT_SEASON, replay_rounds, skip_existing=True)
-        except Exception as exc:
-            logger.warning("Replay build failed (continuing): %s", exc)
-
-    step += 1
-    _step(step, total_steps, "Sync site/public/api (+ hosted 2026 What Ifs)")
-    _finish_outputs()
-
-    elapsed = time.monotonic() - started
-    logger.info("Precompute pipeline complete in %.1fs", elapsed)
+    logger.info("Site data")
+    export_site(sessions)
+    logger.info("Done in %.1fs", time.monotonic() - started)
     return 0
 
 

@@ -1,30 +1,69 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { Component, Suspense, useEffect, type ReactNode } from 'react'
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { Nav } from './components/Nav'
-import { LeaderboardPage } from './pages/LeaderboardPage'
 import { PodigamiPage } from './pages/PodigamiPage'
-import { ReplayDetailPage } from './pages/ReplayDetailPage'
-import { ReplaysPage } from './pages/ReplaysPage'
+import { StandingsPage } from './pages/StandingsPage'
 import { WhatIfPage } from './pages/WhatIfPage'
-import './index.css'
 
-function App() {
+class LoadBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+  render() {
+    if (!this.state.failed) return this.props.children
+    return (
+      <div className="page notice" role="alert">
+        <h1>That didn’t load</h1>
+        <p>Check the link or your connection, then try again.</p>
+        <p>
+          <button type="button" className="btn" onClick={() => this.setState({ failed: false })}>
+            Try again
+          </button>{' '}
+          <a className="btn" href="/">
+            Go to standings
+          </a>
+        </p>
+      </div>
+    )
+  }
+}
+
+/** Links from before the redesign. */
+function OldLeaderboard() {
+  const old = new URLSearchParams(useLocation().search)
+  const view = old.get('f15') === '1' ? 'f15' : old.get('rev') === '1' ? 'reversed' : null
+  return <Navigate to={view ? `/?view=${view}` : '/'} replace />
+}
+
+function Screens() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    window.scrollTo(0, 0) // returns a promise in newer browsers, so it can't be the effect's result
+  }, [pathname])
+  return (
+    <LoadBoundary key={pathname}>
+      <Suspense fallback={<div className="page loading">Loading results…</div>}>
+        <Routes>
+          <Route path="/" element={<StandingsPage />} />
+          <Route path="/what-if" element={<WhatIfPage />} />
+          <Route path="/podigami" element={<PodigamiPage />} />
+          <Route path="/podigami/decades/:decade?/:year?" element={<PodigamiPage decades />} />
+          <Route path="/leaderboard" element={<OldLeaderboard />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </Suspense>
+    </LoadBoundary>
+  )
+}
+
+export default function App() {
   return (
     <BrowserRouter>
       <Nav />
-      <main className="main-content">
-        <Routes>
-          <Route path="/" element={<LeaderboardPage />} />
-          <Route path="/leaderboard" element={<LeaderboardPage />} />
-          <Route path="/replays" element={<ReplaysPage />} />
-          <Route path="/replays/:season/:round/sprint" element={<ReplayDetailPage />} />
-          <Route path="/replays/:season/:round" element={<ReplayDetailPage />} />
-          <Route path="/podigami" element={<PodigamiPage />} />
-          <Route path="/podiumigami" element={<Navigate to="/podigami" replace />} />
-          <Route path="/what-if" element={<WhatIfPage />} />
-        </Routes>
+      <main>
+        <Screens />
       </main>
     </BrowserRouter>
   )
 }
-
-export default App

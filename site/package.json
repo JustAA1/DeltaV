@@ -7,14 +7,16 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test \"src/**/*.test.ts\""
   },
   "dependencies": {
-    "@tanstack/react-query": "^5.101.4",
+    "@fontsource-variable/sofia-sans": "^6.0.0",
+    "@fontsource-variable/sofia-sans-extra-condensed": "^6.0.0",
+    "@fontsource-variable/spline-sans-mono": "^6.0.1",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
-    "react-router-dom": "^7.11.0",
-    "recharts": "^3.10.0"
+    "react-router-dom": "^7.11.0"
   },
   "devDependencies": {
     "@types/node": "^24.13.2",

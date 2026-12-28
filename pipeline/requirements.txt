@@ -1,7 +1,4 @@
-# DeltaV pipeline — ingest, leaderboards, replays, podigami, what-if
 fastf1>=3.8.1
 pandas>=2.2.0
-numpy>=1.26.0
-scipy>=1.13.0
 requests>=2.32.0
 pyarrow>=17.0.0

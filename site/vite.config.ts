@@ -1,20 +1,16 @@
-import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite'
+
+/**
+ * Link previews (Discord, iMessage, …) need an absolute image URL. Vercel provides the
+ * production domain at build time; set SITE_URL when hosting elsewhere.
+ */
+const domain = process.env.VERCEL_PROJECT_PRODUCTION_URL
+const siteUrl = process.env.SITE_URL ?? (domain ? `https://${domain}` : '')
 
 export default defineConfig({
-  plugins: [react()],
-  server: {
-    proxy: {
-      // Static JSON lives in public/api/*.json for Leaderboard / Replays / Podigami / What If.
-      // Live What If (+ health probe) hit the local api/ server.
-      '/api/health': {
-        target: 'http://127.0.0.1:8000',
-        changeOrigin: true,
-      },
-      '/api/what-if': {
-        target: 'http://127.0.0.1:8000',
-        changeOrigin: true,
-      },
-    },
-  },
+  plugins: [
+    react(),
+    { name: 'site-url', transformIndexHtml: (html) => html.replaceAll('%SITE_URL%', siteUrl) },
+  ],
 })

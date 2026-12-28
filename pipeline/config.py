@@ -4,11 +4,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
-SEASONS: list[int] = list(range(2018, 2027))  # 2018–2026
-INGEST_SEASONS: list[int] = list(range(2020, 2027))  # race data for leaderboards / replays / what-if
+INGEST_SEASONS: list[int] = list(range(2020, 2027))  # race data from FastF1
 LEADERBOARD_SEASONS: list[int] = list(range(1980, 2027))
 CURRENT_SEASON: int = 2026
-BACKTEST_SEASON: int = 2026  # default season for local What If API
 DEFAULT_TEAM_COLOR: str = "#888888"
 
 # Midfield-only championship (big 4 removed + races rescored).
@@ -19,9 +17,6 @@ FORMULA15_TEAMS: list[str] = [
     "Ferrari",
     "McLaren",
 ]
-# Extra Formula 1.5-only notes (not shown on the main championship chart).
-# Midfield drivers' guest drives for a big-4 team are noted automatically.
-FORMULA15_NOTES: dict[int, list[str]] = {}
 
 # Drivers' championship dropped-scores (constructors counted all from 1979+).
 # 1981–1990: best 11 overall. 1980: best 5 from each half of a 14-race season.
@@ -33,6 +28,9 @@ DRIVERS_SPLIT_BEST_N: dict[int, tuple[int, int, int]] = {
 
 # Season notes shown under the championship chart (half points, DSQs, etc.).
 CHAMPIONSHIP_NOTES: dict[int, list[str]] = {
+    1983: [
+        "Brazil: Keke Rosberg was disqualified from second place and nobody was promoted, so it was never awarded.",
+    ],
     1984: [
         "Monaco: half points awarded after the race was stopped early due to rain.",
     ],
@@ -64,12 +62,6 @@ DRIVER_CHAMPIONSHIP_DSQ: dict[int, tuple[str, ...]] = {
 CONSTRUCTOR_CHAMPIONSHIP_DSQ: dict[int, tuple[str, ...]] = {
     2007: ("mclaren",),
 }
-
-# Recency weighting for training samples. 2026 is a new regulation cycle, so
-# older seasons are less representative of current car performance.
-RECENCY_DECAY: float = 0.6          # per-season multiplicative decay
-REG_CYCLE_START: int = 2026         # first season of the current regulation set
-PRE_REG_CYCLE_WEIGHT: float = 0.4   # extra multiplier for pre-reg-cycle seasons
 
 # Canonical F1 team colors (current + era-correct historical liveries)
 TEAM_COLORS: dict[str, str] = {
@@ -178,6 +170,32 @@ TEAM_COLORS: dict[str, str] = {
     "Life": "#FFD700",
     "Zakspeed": "#E10600",
     "Rial": "#FFD700",
+    # 1950s-1970s podium finishers: works liveries, else national racing colors
+    "Maserati": "#B5122B",
+    "Lancia": "#A3132A",
+    "Cooper": "#1F7A4D",
+    "Cooper-Climax": "#1F7A4D",
+    "Cooper-Maserati": "#1F7A4D",
+    "Cooper-BRM": "#1F7A4D",
+    "Vanwall": "#0F6B43",
+    "Connaught": "#2E8B57",
+    "BRM": "#4F7F63",
+    "Surtees": "#4C78C9",
+    "Hesketh": "#F4F4F4",
+    "Penske": "#E03A3E",
+    "Wolf": "#C9A227",
+    "Matra": "#2D7DD2",
+    "Matra-Ford": "#2D7DD2",
+    "Gordini": "#5AA9E6",
+    "Talbot-Lago": "#7FB7E8",
+    "Porsche": "#C9CDD2",
+    "Eagle-Weslake": "#3B5BA5",
+    "Kurtis Kraft": "#E8D9B5",
+    "Kuzma": "#D9B86C",
+    "Epperly": "#CFAE70",
+    "Lesovsky": "#BFA06A",
+    "Deidt": "#6F9BD1",
+    "Phillips": "#C98B6B",
     # 1980s extras
     "Toleman": "#FFD700",
     "Spirit": "#FFFFFF",
@@ -260,9 +278,6 @@ RACES_2026: dict[int, str] = {
     22: "Qatar Grand Prix",
     23: "Abu Dhabi Grand Prix",
 }
-
-# Sprint weekends in 2026 (round numbers with a sprint race)
-SPRINT_ROUNDS_2026: list[int] = [2, 4, 5, 9, 12, 17]
 
 POINTS_SYSTEM = [25, 18, 15, 12, 10, 8, 6, 4, 2, 1]
 SPRINT_POINTS_SYSTEM = [8, 7, 6, 5, 4, 3, 2, 1]
