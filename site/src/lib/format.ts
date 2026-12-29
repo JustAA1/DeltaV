@@ -1,7 +1,7 @@
 import type { Entity } from '../engine/scoring'
 
-export const points = (value: number) =>
-  Number.isInteger(value) ? String(value) : value.toFixed(1)
+/** Shared drives in the 1950s left thirds and even sevenths of a point. */
+export const points = (value: number) => String(Number(value.toFixed(2)))
 
 export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
 
@@ -17,3 +17,9 @@ export function legible(hex: string): string {
 
 export const championLine = (e: Entity | undefined) =>
   e ? `${e.name}, ${points(e.points.at(-1) ?? 0)} points` : 'nobody'
+
+/** Seasons as a grid with a row per decade, newest decade first. */
+export const yearGrid = (years: number[]) =>
+  [...years]
+    .sort((a, b) => Math.floor(b / 10) - Math.floor(a / 10) || a - b)
+    .map((y) => ({ value: y, label: String(y), column: (y % 10) + 1 }))

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { computeBoard, type Board, type Scenario } from './scoring.ts'
+import { between, computeBoard, round2, valueAt, type Board, type Scenario } from './scoring.ts'
 
 const data = new URL('../../public/data/', import.meta.url)
 const load = (path: string) => JSON.parse(readFileSync(new URL(path, data), 'utf8'))
@@ -23,6 +23,44 @@ test('official totals, including dropped scores and half points', () => {
   assert.equal(total(board(2021), 'Max Verstappen'), 395.5)
   assert.equal(total(board(2021), 'Lewis Hamilton'), 387.5)
   assert.equal(total(board(2023), 'Max Verstappen'), 575)
+})
+
+test('official totals before 1980', () => {
+  // Fastest-lap points, shared cars and best-N results (formula1.com).
+  assert.equal(total(board(1950), 'Nino Farina'), 30)
+  assert.equal(total(board(1955), 'Nino Farina'), 10.33)
+  assert.equal(total(board(1956), 'Juan Manuel Fangio'), 30)
+  assert.equal(total(board(1964), 'John Surtees'), 40)
+  assert.equal(total(board(1964), 'Graham Hill'), 39)
+  assert.equal(total(board(1976), 'James Hunt'), 69)
+  assert.equal(total(board(1979), 'Jody Scheckter'), 51)
+})
+
+test('constructors: none before 1958, then best car only, without Indianapolis', () => {
+  assert.equal(board(1957).teams.length, 0)
+  const y1958 = board(1958)
+  assert.equal(total(y1958, 'Vanwall'), 48)
+  assert.ok(!y1958.teams.some((t) => t.name === 'Epperly'))
+  assert.equal(total(board(1961), 'Ferrari'), 40)
+})
+
+test('shared cars: one win each, and the partner keeps the car', () => {
+  assert.deepEqual(board(1951).winners.get(4)?.sort(), ['FAGIOLI', 'FANGIO'])
+  const alone = board(1951, { removeDrivers: ['FAGIOLI'] })
+  const fangio = alone.drivers.find((d) => d.id === 'FANGIO')!
+  assert.equal(fangio.gains[3], 9)
+  // Everyone behind the shared car stays where they were.
+  assert.deepEqual(alone.drivers.find((d) => d.id === 'ASCARI')!.places[3], [2])
+})
+
+test('cars that could not score are passed over, retirements never promoted', () => {
+  // 1967 Germany: Oliver finished fifth in a Formula 2 car, so sixth paid fifth-place points.
+  const b = board(1967, { removeDrivers: ['HULME'] })
+  assert.equal(b.drivers.find((d) => d.id === 'BONNIER')!.gains[6], 3)
+  assert.equal(b.drivers.find((d) => d.id === 'OLIVER')?.gains[6], 0)
+  // 1966 Monaco: only four cars were classified.
+  const monaco = board(1966, { removeDrivers: ['STEWART'] })
+  assert.equal(monaco.drivers.filter((d) => d.gains[0] > 0).length, 3)
 })
 
 test('disqualified entries stay listed', () => {
@@ -65,6 +103,36 @@ test('reversed hands the win to the last classified car', () => {
   assert.notEqual(b.drivers[0].name, board(2026).drivers[0].name)
 })
 
+test('re-entering the same rules reproduces every official season', () => {
+  // Removing nobody but forcing a rescore must give back the published points.
+  for (const year of Object.keys(index.seasons).map(Number)) {
+    if (year >= 1980) continue
+    const file = load(`season/${year}.json`)
+    const spare = { ...file, drivers: [...file.drivers, ['NOBODY', 'Nobody', null]] }
+    spare.sessions = file.sessions.map((s: { x: unknown[] }) => ({
+      ...s,
+      x: [...s.x, [file.drivers.length, 0, 0, 99, 0, 1, 0]],
+    }))
+    const again = computeBoard(spare, index, { removeDrivers: ['NOBODY'] })
+    const points = (b: Board) => Object.fromEntries(b.drivers.map((d) => [d.id, d.points.at(-1)]))
+    assert.deepEqual(points(again), points(board(year)), String(year))
+  }
+})
+
 test('borrowing an identical system changes nothing', () => {
   assert.deepEqual(board(2023, { pointsFrom: 2022 }), board(2023))
+})
+
+test('a range of races totals only what was scored inside it', () => {
+  const season = board(2021)
+  const last = season.stages.length - 1
+  const ver = (entities: typeof season.drivers) => entities.find((e) => e.id === 'VER')!
+  const all = ver(season.drivers)
+  const part = ver(between(season.drivers, 3, 7))
+  assert.equal(part.points[2], 0)
+  assert.equal(part.points[7], round2(all.points[7] - all.points[2]))
+  assert.equal(part.points[last], part.points[7])
+  assert.equal(ver(between(season.drivers, 0, last)).points[last], all.points[last])
+  assert.equal(valueAt([10, 20], 0.5), 15)
+  assert.equal(valueAt([10, 20], -0.5), 5)
 })

@@ -8,7 +8,7 @@ import { useUrlState } from '../lib/url'
 type View = 'official' | 'f15' | 'reversed'
 
 const BLURB: Record<View, string> = {
-  official: 'Every round of the championship. Press play or drag the chart to watch it unfold.',
+  official: 'Every round of the championship. Press play to watch it unfold, pick a race on the chart, or drag across several to total just those.',
   f15: 'The midfield’s own championship: the four big teams are gone and every race is rescored.',
   reversed: 'Finish last, win the race. Retirements score nothing.',
 }
@@ -39,7 +39,7 @@ export function StandingsPage() {
         <SeasonStepper
           season={season}
           seasons={view === 'f15' ? years.filter((y) => y >= index.f15.start) : years}
-          onChange={(y) => setUrl({ season: y === index.current ? null : y, highlight: null })}
+          onChange={(y) => setUrl({ season: y === index.current ? null : y, highlight: null, races: null })}
         />
         <div className="masthead-text">
           <h1>
@@ -53,12 +53,7 @@ export function StandingsPage() {
             value={view}
             options={[
               { value: 'official', label: 'Official' },
-              {
-                value: 'f15',
-                label: 'Formula 1.5',
-                disabled: season < index.f15.start,
-                title: season < index.f15.start ? `From ${index.f15.start} onward` : undefined,
-              },
+              ...(season >= index.f15.start ? [{ value: 'f15' as const, label: 'Formula 1.5' }] : []),
               { value: 'reversed', label: 'Reversed' },
             ]}
             onChange={(v) => setUrl({ view: v === 'official' ? null : v, highlight: null })}

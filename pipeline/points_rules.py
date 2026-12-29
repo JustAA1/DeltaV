@@ -12,7 +12,11 @@ def race_points_schedule(year: int) -> list[float]:
         return [10, 8, 6, 5, 4, 3, 2, 1]
     if year >= 1991:
         return [10, 6, 4, 3, 2, 1]
-    return [9, 6, 4, 3, 2, 1]
+    if year >= 1961:
+        return [9, 6, 4, 3, 2, 1]
+    if year == 1960:
+        return [8, 6, 4, 3, 2, 1]
+    return [8, 6, 4, 3, 2]
 
 
 def sprint_points_schedule(year: int) -> list[float]:
@@ -30,4 +34,4 @@ def race_points_system_label(year: int) -> str:
         return "Top 8 scored"
     if year >= 1991:
         return "Top 6 scored"
-    return "9-6-4-3-2-1"
+    return "-".join(str(p) for p in race_points_schedule(year))

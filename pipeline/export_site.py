@@ -19,6 +19,9 @@ import pandas as pd
 
 from config import (
     CHAMPIONSHIP_NOTES,
+    CONSTRUCTORS_BEST_CAR_UNTIL,
+    CONSTRUCTORS_RACE_POINTS,
+    CONSTRUCTORS_START,
     CONSTRUCTOR_CHAMPIONSHIP_DSQ,
     CURRENT_SEASON,
     DRIVER_CHAMPIONSHIP_DSQ,
@@ -32,6 +35,7 @@ from config import (
     get_team_color,
     normalize_team,
 )
+from history import DRIVERS_ONLY_EVENTS, HISTORY_END, load_history
 from names import fold, short_event
 from points_rules import race_points_schedule, race_points_system_label, sprint_points_schedule
 
@@ -121,6 +125,7 @@ def build_season(sessions: pd.DataFrame, year: int, links: dict[int, str]) -> di
 
     out_sessions = []
     for (rnd, order), grp in df.groupby(["round", "_order"], sort=True):
+        history = year <= HISTORY_END
         rows = [
             [
                 d_idx[str(r.driver_code)],
@@ -128,11 +133,15 @@ def build_season(sessions: pd.DataFrame, year: int, links: dict[int, str]) -> di
                 int(r.grid_position) if pd.notna(r.grid_position) else 0,
                 int(r.position),
                 _num(r.points if pd.notna(r.points) else 0),
-                int(is_dnf(str(r.status or ""))),
+                int(is_dnf(str(r.status or "")) or (history and r.unclassified)),
+                *([_num(r.share), _num(r.bonus)] if history and (r.share != 1 or r.bonus) else []),
             ]
             for r in grp.itertuples()
         ]
-        out_sessions.append({"r": int(rnd), "s": "R" if order else "S", "x": rows})
+        session = {"r": int(rnd), "s": "R" if order else "S", "x": rows}
+        if grp["event_name"].iloc[0] in DRIVERS_ONLY_EVENTS:
+            session["noTeams"] = True
+        out_sessions.append(session)
 
     dsq_d = DRIVER_CHAMPIONSHIP_DSQ.get(year, ())
     dsq_t = CONSTRUCTOR_CHAMPIONSHIP_DSQ.get(year, ())
@@ -156,11 +165,19 @@ def scoring_rules(year: int) -> dict[str, Any]:
         "label": race_points_system_label(year),
     }
     if 2019 <= year <= 2024:
-        rules["fastestLap"] = True  # +1 for fastest lap when finishing in the top ten
+        rules["fastestLap"] = "top10"
+    elif year <= 1959:
+        rules["fastestLap"] = "any"
     if year in DRIVERS_SPLIT_BEST_N:
         rules["split"] = list(DRIVERS_SPLIT_BEST_N[year])
     elif year in DRIVERS_BEST_N_RESULTS:
         rules["bestN"] = DRIVERS_BEST_N_RESULTS[year]
+    if year < CONSTRUCTORS_START:
+        rules["noTeams"] = True
+    elif year <= CONSTRUCTORS_BEST_CAR_UNTIL:
+        rules["bestCar"] = {k: rules[k] for k in ("split", "bestN") if k in rules}
+        if year in CONSTRUCTORS_RACE_POINTS:
+            rules["bestCar"]["race"] = CONSTRUCTORS_RACE_POINTS[year]
     return rules
 
 
@@ -196,7 +213,7 @@ def export_site(sessions: pd.DataFrame | None = None) -> None:
         from ingest import load_sessions
 
         sessions = load_sessions()
-    export_seasons(sessions)
+    export_seasons(pd.concat([load_history(), sessions[sessions["year"] > HISTORY_END]], ignore_index=True))
     payload = build_podiums(sessions)
     _write(DATA_DIR / "podiums.json", payload)
     logger.info("Wrote %d podiums → %s", len(payload["races"]), DATA_DIR)

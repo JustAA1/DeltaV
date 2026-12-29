@@ -1,16 +1,15 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { SeasonBoard } from '../components/SeasonBoard'
-import { Bar, Picker, ShareButton, type Choice } from '../components/ui'
+import { Bar, Menu, Picker, ShareButton, type Choice } from '../components/ui'
 import { computeBoard, sameScoring } from '../engine/scoring'
 import { useIndex, useSeason } from '../lib/data'
-import { championLine, points } from '../lib/format'
+import { championLine, points, yearGrid } from '../lib/format'
 import { listParam, useUrlState } from '../lib/url'
 
 const PRESETS = [
   { label: '2026 without Mercedes', to: '?season=2026&noTeams=Mercedes' },
   { label: '2021 on 2007 points', to: '?season=2021&points=2007' },
-  { label: '2008 on 2010 points', to: '?season=2008&points=2010' },
   { label: '2023 without Verstappen', to: '?season=2023&noDrivers=VER' },
 ]
 
@@ -45,7 +44,7 @@ export function WhatIfPage() {
   }, [file, index, key])
 
   /** Any edit writes the whole scenario, so the example becomes a real, shareable link. */
-  const edit = (patch: Partial<Record<'season' | 'noTeams' | 'noDrivers' | 'points' | 'reversed', string | number | null>>) =>
+  const edit = (patch: Partial<Record<'season' | 'noTeams' | 'noDrivers' | 'points' | 'reversed' | 'races', string | number | null>>) =>
     setUrl({
       season,
       noTeams: outTeams.join(),
@@ -58,6 +57,10 @@ export function WhatIfPage() {
 
   const choices: Choice[] = [
     ...official.teams.map((t) => ({ id: `t:${t.id}`, label: t.name, color: t.color, group: 'Teams' })),
+    // Teams that were never in the Constructors' Championship.
+    ...file.teams
+      .filter(([name]) => name && !official.teams.some((t) => t.id === name))
+      .map(([name, color]) => ({ id: `t:${name}`, label: name, color, group: 'Teams' })),
     ...official.drivers.map((d) => ({
       id: `d:${d.id}`,
       label: `${d.name} (${d.code})`,
@@ -86,20 +89,11 @@ export function WhatIfPage() {
   return (
     <div className="page">
       <header className="ask">
-        <h1>What if…</h1>
+        <div className="ask-top">
+          <h1>What if…</h1>
+          <ShareButton title={`What if: F1 ${season}`} />
+        </div>
         <div className="sentence">
-          <span>
-            in{' '}
-            <select
-              aria-label="Season"
-              value={season}
-              onChange={(e) => edit({ season: e.target.value, noTeams: null, noDrivers: null, points: null })}
-            >
-              {years.map((y) => (
-                <option key={y}>{y}</option>
-              ))}
-            </select>
-          </span>{' '}
           {removed.map((id) => {
             const c = choices.find((x) => x.id === id)
             return (
@@ -113,38 +107,48 @@ export function WhatIfPage() {
           <button type="button" className="chip add" onClick={() => setPicking(true)}>
             {removed.length ? '+ add' : 'a driver or team'}
           </button>{' '}
-          never raced, with{' '}
-          <select
-            aria-label="Points system"
-            value={pointsFrom}
-            onChange={(e) => edit({ points: Number(e.target.value) === season ? null : e.target.value })}
-          >
-            {years.map((y) => (
-              <option key={y} value={y}>
-                {y === season
-                  ? 'its own points'
-                  : `${y} points (${index.seasons[y].race.slice(0, 3).join('-')}…)`}
-              </option>
-            ))}
-          </select>{' '}
-          and results in{' '}
-          <select
-            aria-label="Finishing order"
-            value={reversed ? '1' : ''}
-            onChange={(e) => edit({ reversed: e.target.value || null })}
-          >
-            <option value="">normal order</option>
-            <option value="1">reverse order</option>
-          </select>
-          ?
+          didn’t race in{' '}
+          <span className="keep">
+            <Menu
+              label="Season"
+              columns={10}
+              value={season}
+              options={yearGrid(years)}
+              onChange={(y) => edit({ season: y, noTeams: null, noDrivers: null, points: null, races: null })}
+            />
+            ?
+          </span>
         </div>
+        <div className="terms">
+          Scored with{' '}
+          <Menu
+            label="Points system"
+            value={pointsFrom}
+            options={years.map((y) => ({
+              value: y,
+              label: y === season ? 'its own points' : `${y} points`,
+              detail: `${index.seasons[y].race.slice(0, 3).join('-')}…`,
+            }))}
+            onChange={(y) => edit({ points: y === season ? null : y })}
+          />
+          , results in{' '}
+          <Menu
+            label="Finishing order"
+            value={reversed ? 'reverse' : 'normal'}
+            options={[
+              { value: 'normal', label: 'normal order' },
+              { value: 'reverse', label: 'reverse order' },
+            ]}
+            onChange={(v) => edit({ reversed: v === 'reverse' ? 1 : null })}
+          />
+        </div>
+        <h2 className="try">Try these</h2>
         <div className="presets">
           {PRESETS.map((p) => (
             <Link key={p.to} to={p.to} className="btn" preventScrollReset>
               {p.label}
             </Link>
           ))}
-          <ShareButton title={`What if: F1 ${season}`} />
         </div>
       </header>
 
@@ -177,7 +181,7 @@ export function WhatIfPage() {
 
       {picking && (
         <Picker
-          title={`Who never raced in ${season}?`}
+          title={`Who didn’t race in ${season}?`}
           placeholder="Search drivers and teams"
           choices={choices}
           selected={removed}

@@ -130,11 +130,13 @@ function Columns({
                 to={g.to}
                 aria-label={`${g.label}: ${plural(countFirsts(g.races), 'podigami', 'podigamis')} in ${plural(g.races.length, 'race')}`}
               >
-                <b>{countFirsts(g.races)}</b>
-                <span
-                  className="column"
-                  style={{ '--all': g.races.length / max, '--fresh': fresh / g.races.length } as CSSProperties}
-                />
+                <span className="stack">
+                  <b>{countFirsts(g.races)}</b>
+                  <span
+                    className="column"
+                    style={{ '--all': g.races.length / max, '--fresh': fresh / g.races.length } as CSSProperties}
+                  />
+                </span>
                 <span className="label">{g.label}</span>
               </Link>
             </li>

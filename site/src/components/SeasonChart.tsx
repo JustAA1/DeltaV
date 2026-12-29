@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
-import { ranksAt, type Entity, type Stage } from '../engine/scoring'
+import { ranksAt, valueAt, type Entity, type Stage } from '../engine/scoring'
 import { legible, points } from '../lib/format'
 
 export type ChartMetric = 'points' | 'place'
@@ -32,21 +32,31 @@ export function SeasonChart({
   stages,
   entities,
   lit,
-  stage,
+  head,
+  range,
   metric,
   height,
-  onStage,
+  onPick,
+  onRange,
 }: {
   stages: Stage[]
   entities: Entity[]
   /** Ids drawn in color; the rest fade back. */
   lit: Set<string>
-  stage: number
+  /** Stage being shown; fractional while the season plays. */
+  head: number
+  /** First and last stage when only part of the season is being totalled. */
+  range: [number, number] | null
   metric: ChartMetric
   height: number
-  onStage: (stage: number) => void
+  onPick: (stage: number) => void
+  /** Called while dragging, then once more with `done`. */
+  onRange: (range: [number, number], done: boolean) => void
 }) {
   const [ref, width] = useWidth()
+  const [hover, setHover] = useState<number | null>(null)
+  const drag = useRef<{ start: number; range: [number, number] | null } | null>(null)
+  const stage = Math.max(0, Math.ceil(head))
   const pad = { top: 14, right: 46, bottom: 24, left: 34 }
   const innerW = Math.max(0, width - pad.left - pad.right)
   const innerH = height - pad.top - pad.bottom
@@ -70,9 +80,12 @@ export function SeasonChart({
     metric === 'place'
       ? pad.top + ((v - 1) / Math.max(1, top - 1)) * innerH
       : pad.top + (1 - v / top) * innerH
-  const path = (vals: number[], upto: number) => {
-    const pts = vals.slice(0, upto + 1).map((v, i) => `${x(i).toFixed(1)} ${y(v).toFixed(1)}`)
-    if (metric === 'points') pts.unshift(`${x(-1).toFixed(1)} ${y(0).toFixed(1)}`)
+  /** The line up to `upto`, which may fall between two races. */
+  const path = (vals: number[], upto: number, from = -lead) => {
+    const at = (i: number) => `${x(i).toFixed(1)} ${y(valueAt(vals, i)).toFixed(1)}`
+    const pts: string[] = []
+    for (let i = from; i <= upto; i++) pts.push(at(i))
+    if (!Number.isInteger(upto)) pts.push(at(upto))
     return `M${pts.join('L')}`
   }
 
@@ -93,18 +106,44 @@ export function SeasonChart({
       teams.add(e.team)
     }
 
-  const labelled = listed.filter((e) => lit.has(e.id)).slice(0, Math.floor(innerH / 13))
+  // In a crowded season, tags for everyone on zero would push the leaders' tags off their lines.
+  const crowded = metric === 'points' && lit.size > 24
+  const labelled = listed
+    .filter((e) => lit.has(e.id) && (!crowded || e.points[n - 1] > 0))
+    .slice(0, crowded ? 24 : Math.floor(innerH / 13))
   const labelY = spread(
-    labelled.map((e) => y(values.get(e.id)![stage])),
+    labelled.map((e) => y(valueAt(values.get(e.id)!, head))),
     13,
     height - pad.bottom,
   )
 
-  const move = (e: PointerEvent<SVGSVGElement>) => {
-    if (e.pointerType !== 'mouse' && e.type === 'pointermove' && !e.buttons) return
+  const marked = range ? [range[0], range[1]] : [stage]
+  const under = (e: PointerEvent<SVGSVGElement>) => {
     const px = e.clientX - e.currentTarget.getBoundingClientRect().left
     const i = Math.round(((px - pad.left) / innerW) * (n - 1 + lead)) - lead
-    onStage(Math.max(0, Math.min(n - 1, i)))
+    return Math.max(0, Math.min(n - 1, i))
+  }
+  // Press picks a race; dragging to another race totals everything between them.
+  const down = (e: PointerEvent<SVGSVGElement>) => {
+    if (e.button !== 0) return
+    drag.current = { start: under(e), range: null }
+    e.currentTarget.setPointerCapture(e.pointerId)
+  }
+  const move = (e: PointerEvent<SVGSVGElement>) => {
+    const i = under(e)
+    if (e.pointerType === 'mouse') setHover(e.buttons ? null : i)
+    const active = drag.current
+    if (!active || i === active.start) return
+    const next: [number, number] = [Math.min(active.start, i), Math.max(active.start, i)]
+    if (active.range?.[0] === next[0] && active.range[1] === next[1]) return
+    active.range = next
+    onRange(next, false)
+  }
+  const up = () => {
+    const active = drag.current
+    drag.current = null
+    if (active?.range) onRange(active.range, true)
+    else if (active) onPick(active.start)
   }
 
   const leader = entities.find((e) => lit.has(e.id)) ?? entities[0]
@@ -116,9 +155,25 @@ export function SeasonChart({
           height={height}
           role="img"
           aria-label={`${metric === 'points' ? 'Points' : 'Championship position'} by round. After ${stages[stage].label}, ${leader?.name} has ${points(leader?.points[stage] ?? 0)} points.`}
+          onPointerDown={down}
           onPointerMove={move}
-          onPointerDown={move}
+          onPointerUp={up}
+          onPointerCancel={() => {
+            const active = drag.current
+            drag.current = null
+            if (active?.range) onRange(active.range, true)
+          }}
+          onPointerLeave={() => setHover(null)}
         >
+          {range && (
+            <rect
+              className="band"
+              x={x(range[0])}
+              y={pad.top}
+              width={x(range[1]) - x(range[0])}
+              height={innerH}
+            />
+          )}
           {ticks.map((t) => (
             <g key={t} className="grid">
               <line x1={pad.left} x2={width - pad.right} y1={y(t)} y2={y(t)} />
@@ -129,11 +184,11 @@ export function SeasonChart({
           ))}
           {stages.map(
             (s, i) =>
-              (i % every === 0 || i === stage) &&
-              !(i !== stage && Math.abs(i - stage) < every) && (
+              (i % every === 0 || marked.includes(i)) &&
+              (marked.includes(i) || marked.every((m) => Math.abs(i - m) >= every)) && (
                 <text
                   key={s.id}
-                  className={i === stage ? 'round now' : 'round'}
+                  className={marked.includes(i) ? 'round now' : 'round'}
                   x={x(i)}
                   y={height - 6}
                   textAnchor="middle"
@@ -142,7 +197,22 @@ export function SeasonChart({
                 </text>
               ),
           )}
-          <line className="cursor" x1={x(stage)} x2={x(stage)} y1={pad.top} y2={height - pad.bottom} />
+          {hover !== null && hover !== stage && (
+            <g className="hover">
+              <line x1={x(hover)} x2={x(hover)} y1={pad.top} y2={height - pad.bottom} />
+              <text
+                x={x(hover) + (hover > n / 2 ? -7 : 7)}
+                y={pad.top + 9}
+                textAnchor={hover > n / 2 ? 'end' : 'start'}
+              >
+                {stages[hover].label}
+              </text>
+            </g>
+          )}
+          {range && (
+            <line className="cursor" x1={x(range[0])} x2={x(range[0])} y1={pad.top} y2={height - pad.bottom} />
+          )}
+          <line className="cursor" x1={x(head)} x2={x(head)} y1={pad.top} y2={height - pad.bottom} />
           {drawn.map((e) => {
             const vals = values.get(e.id)!
             const on = lit.has(e.id)
@@ -152,22 +222,22 @@ export function SeasonChart({
               <g key={e.id} fill="none" className={on ? 'line lit' : 'line'}>
                 {on && <path d={path(vals, n - 1)} stroke={color} opacity={0.22} />}
                 <path
-                  d={path(vals, stage)}
+                  d={range ? path(vals, range[1], range[0]) : path(vals, head)}
                   stroke={on ? color : undefined}
                   strokeDasharray={on ? dash : undefined}
                 />
                 {on &&
                   metric === 'points' &&
                   e.dropped
-                    .filter((i) => i <= stage)
+                    .filter((i) => i <= head && (!range || i >= range[0]))
                     .map((i) => <circle key={i} cx={x(i)} cy={y(vals[i])} r={3} stroke={color} />)}
               </g>
             )
           })}
           {labelled.map((e, k) => (
             <g key={e.id} className="tag" fill={legible(e.color)}>
-              <circle cx={x(stage)} cy={y(values.get(e.id)![stage])} r={3.5} />
-              <text x={x(stage) + 8} y={labelY[k]} dy="0.32em">
+              <circle cx={x(head)} cy={y(valueAt(values.get(e.id)!, head))} r={3.5} />
+              <text x={x(head) + 8} y={labelY[k]} dy="0.32em">
                 {e.code ?? e.name.slice(0, 3).toUpperCase()}
               </text>
             </g>

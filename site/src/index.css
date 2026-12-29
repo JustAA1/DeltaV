@@ -145,11 +145,6 @@ button:disabled {
 .tabs svg {
   display: none;
 }
-.source {
-  margin-left: auto;
-  color: var(--dim);
-  font-size: 0.9rem;
-}
 .page {
   max-width: 1440px;
   margin: 0 auto;
@@ -226,31 +221,84 @@ button:disabled {
   align-items: center;
   background: var(--panel);
 }
-.season button {
+.season > button {
   width: 44px;
   align-self: stretch;
   font-size: 1.6rem;
   text-align: center;
 }
-.season button:not(:disabled):hover {
+.season > button:not(:disabled):hover {
   background: var(--raised);
 }
-.season select {
-  appearance: none;
-  width: 2.05em;
-  height: 1.15em;
-  padding: 0;
-  border: 0;
-  background: none;
-  font: 900 clamp(3.6rem, 9vw, 5.6rem) / 1 var(--tight);
-  text-align: center;
-  text-align-last: center;
-  cursor: pointer;
+.season .menu-trigger {
+  font: 900 clamp(3.6rem, 9vw, 5.6rem) / 1.15 var(--tight);
 }
-option {
-  background: var(--panel);
+.season .menu-trigger:hover {
+  color: var(--yellow);
+}
+.menu {
+  position: relative;
+  display: inline-block;
+}
+.menu-list {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 5;
+  display: block;
+  width: 250px;
+  max-height: 296px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+  background: var(--raised);
+  border-radius: 3px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.5);
+  scrollbar-width: thin;
+}
+.menu-list.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), 1fr);
+  gap: 2px;
+  width: min(430px, 100vw - 24px);
+  max-height: 380px;
+}
+.menu-list button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: 2px;
   color: var(--chalk);
-  font: 400 1rem var(--text);
+  font: 400 0.95rem/1.2 var(--text);
+}
+.menu-list.grid button {
+  justify-content: center;
+  padding: 0;
+  font: 500 clamp(0.74rem, 3vw, 0.88rem) var(--mono);
+}
+.menu-list small {
+  color: var(--dim);
+  font: 400 0.78rem var(--mono);
+}
+.menu-list button:hover {
+  background: var(--rule);
+}
+.menu-list button:focus-visible {
+  outline-offset: -2px;
+}
+.menu-list [aria-selected='true'],
+.menu-list [aria-selected='true']:hover {
+  background: var(--yellow);
+  color: var(--panel);
+}
+.menu-list [aria-selected='true'] small {
+  color: inherit;
+}
+.menu-list [aria-selected='true']:focus-visible {
+  outline-color: var(--panel);
 }
 .masthead {
   display: flex;
@@ -310,7 +358,12 @@ option {
   grid-template-columns: 48px minmax(110px, 200px) 1fr;
   align-items: center;
   gap: 16px;
+  min-height: 48px;
   margin-bottom: 10px;
+}
+/* Same height as the player it replaces, so the chart stays put mid-drag. */
+.scrub.ranged {
+  grid-template-columns: minmax(0, 1fr) auto;
 }
 .play {
   display: grid;
@@ -365,6 +418,17 @@ input[type='range'] {
 .chart .round.now {
   fill: var(--chalk);
   font-weight: 700;
+}
+.chart .band {
+  fill: var(--chalk);
+  opacity: 0.07;
+}
+.chart .hover line {
+  stroke: var(--dim);
+  opacity: 0.5;
+}
+.chart .hover text {
+  fill: var(--chalk);
 }
 .chart .cursor {
   stroke: var(--chalk);
@@ -604,17 +668,36 @@ input[type='range'] {
   margin-top: 14px;
   font: 700 clamp(1.7rem, 4.4vw, 2.7rem) / 1.35 var(--tight);
 }
-.sentence select {
-  appearance: none;
-  max-width: 100%;
+.sentence .menu-trigger,
+.terms .menu-trigger {
   padding: 0 4px;
-  border: 0;
   border-bottom: 3px solid var(--yellow);
-  border-radius: 0;
-  background: none;
   color: var(--yellow);
-  cursor: pointer;
-  field-sizing: content;
+}
+.terms .menu-trigger {
+  border-bottom-width: 2px;
+}
+.sentence .menu-trigger:hover,
+.terms .menu-trigger:hover {
+  background: var(--raised);
+}
+.keep {
+  white-space: nowrap;
+}
+.terms {
+  margin-top: 12px;
+  color: var(--dim);
+  font-size: 1.1rem;
+}
+.try {
+  margin-top: 26px;
+  font-size: 1.35rem;
+}
+.ask-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 }
 .chip {
   display: inline-block;
@@ -644,11 +727,7 @@ input[type='range'] {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 20px;
-}
-.presets .share {
-  background: none;
-  box-shadow: inset 0 0 0 1px var(--rule);
+  margin-top: 8px;
 }
 .verdict {
   display: flow-root;
@@ -1002,7 +1081,7 @@ button.cell:hover,
 }
 .columns a {
   display: grid;
-  grid-template-rows: auto 220px auto;
+  grid-template-rows: 250px auto;
   gap: 6px;
   text-align: center;
   text-decoration: none;
@@ -1011,9 +1090,18 @@ button.cell:hover,
   color: var(--purple);
   font: 600 clamp(0.8rem, 2vw, 1.1rem) var(--mono);
 }
+.stack {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.columns .stack b {
+  line-height: 1.2;
+}
 .column {
-  align-self: end;
-  height: calc(var(--all) * 100%);
+  flex: none;
+  height: calc(var(--all) * (100% - 32px));
   background: linear-gradient(
     to top,
     var(--purple) calc(var(--fresh) * 100%),
@@ -1207,7 +1295,7 @@ button.cell:hover,
     flex: 1 1 100%;
     justify-content: space-between;
   }
-  .season button {
+  .season > button {
     width: 64px;
     height: 72px;
   }
@@ -1224,6 +1312,7 @@ button.cell:hover,
   }
   .scrub {
     grid-template-columns: 48px 1fr;
+    min-height: 98px;
   }
   .scrub input {
     grid-column: 1 / -1;
@@ -1274,7 +1363,7 @@ button.cell:hover,
     gap: 36px;
   }
   .columns a {
-    grid-template-rows: auto 150px auto;
+    grid-template-rows: 180px auto;
   }
   .sheet {
     width: 100vw;

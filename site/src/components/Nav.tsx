@@ -22,9 +22,6 @@ export function Nav() {
           </NavLink>
         ))}
       </nav>
-      <a className="source" href="https://github.com/JustAA1/DeltaV" target="_blank" rel="noreferrer">
-        GitHub
-      </a>
     </header>
   )
 }

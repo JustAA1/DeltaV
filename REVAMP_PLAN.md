@@ -1,6 +1,6 @@
 # DeltaV revamp plan
 
-Living document. Last updated 2026-12-28.
+Living document. Last updated 2026-12-29.
 
 ## Decided
 
@@ -49,6 +49,18 @@ Built on the `revamp` branch, 2026-12-28 (not yet deployed):
 - Ties on points are broken correctly when one driver has fewer results.
 - Races where nobody was removed keep their official points.
 - Fastest-lap points (2019–2024) stay with the driver who earned them.
+
+## After launch (branch `leaderboard-controls`, not merged yet)
+
+- Leaderboard: smooth playback, click (not hover) to pick a race, drag to total a range of races.
+- Site-made year picker: one row per decade, every season visible at once.
+- What If wording: "What if… X didn't race in Y?", presets under "Try these".
+- Podigami bar numbers sit a fixed distance above each bar.
+- GitHub link removed from the header.
+- **Championships go back to 1950** (were 1980). Constructors start in 1958, when that title began.
+  - Checked against formula1.com: 50 of 52 tables from 1950–1979 are identical. Exceptions: Fangio 1953 (28 here and in Jolpica, 27.5 there) and Porsche 1960 (1 point here, unlisted there).
+  - Seasons with more than 45 entrants color only the top ten by default.
+  - Known limit: F2 cars finishing outside the points can't be told apart in the source, so a What If that promotes one could give it points.
 
 ## Ideas not built
 

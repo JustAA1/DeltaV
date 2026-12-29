@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type CSSProperties, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { legible } from '../lib/format'
+import { legible, yearGrid } from '../lib/format'
 
 export function Segmented<T extends string>({
   label,
@@ -31,6 +31,117 @@ export function Segmented<T extends string>({
   )
 }
 
+/**
+ * Dropdown drawn by the site rather than the system: a compact list, or a grid with `columns`.
+ * The trigger shows only the label; `detail` appears in the open list.
+ */
+export function Menu<T extends string | number>({
+  label,
+  value,
+  options,
+  columns = 1,
+  onChange,
+}: {
+  label: string
+  value: T
+  options: { value: T; label: string; detail?: string; column?: number }[]
+  columns?: number
+  onChange: (value: T) => void
+}) {
+  const [open, setOpen] = useState(false)
+  const root = useRef<HTMLSpanElement>(null)
+  const trigger = useRef<HTMLButtonElement>(null)
+  const list = useRef<HTMLSpanElement>(null)
+
+  useLayoutEffect(() => {
+    if (!open) return
+    const panel = list.current!
+    // Keep the panel on screen when the trigger sits near an edge.
+    const box = panel.getBoundingClientRect()
+    const edge = document.documentElement.clientWidth - 12
+    panel.style.left = `${Math.max(12 - box.left, Math.min(0, edge - box.right))}px`
+    const chosen = panel.querySelector<HTMLElement>('[aria-selected=true]')
+    if (chosen) {
+      panel.scrollTop = chosen.offsetTop - panel.clientHeight / 2
+      chosen.focus({ preventScroll: true })
+    }
+    const outside = (e: Event) => {
+      if (!root.current?.contains(e.target as Node)) setOpen(false)
+    }
+    document.addEventListener('pointerdown', outside)
+    document.addEventListener('focusin', outside)
+    return () => {
+      document.removeEventListener('pointerdown', outside)
+      document.removeEventListener('focusin', outside)
+    }
+  }, [open])
+
+  const close = () => {
+    setOpen(false)
+    trigger.current?.focus({ preventScroll: true })
+  }
+  const keys = (e: KeyboardEvent) => {
+    if (e.key === 'Escape') return close()
+    const items = [...list.current!.querySelectorAll<HTMLElement>('[role=option]')]
+    const at = items.indexOf(document.activeElement as HTMLElement)
+    const aligned = (o: HTMLElement) => o.offsetLeft === items[at]?.offsetLeft
+    const to = {
+      ArrowDown: items.findIndex((o, i) => i > at && aligned(o)),
+      ArrowUp: items.findLastIndex((o, i) => i < at && aligned(o)),
+      ArrowRight: at + 1,
+      ArrowLeft: at - 1,
+      Home: 0,
+      End: items.length - 1,
+    }[e.key]
+    if (to === undefined) return
+    e.preventDefault()
+    items[to]?.focus()
+  }
+
+  return (
+    <span className="menu" ref={root}>
+      <button
+        ref={trigger}
+        type="button"
+        className="menu-trigger"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label={`${label}: ${options.find((o) => o.value === value)?.label}`}
+        onClick={() => setOpen(!open)}
+      >
+        {options.find((o) => o.value === value)?.label}
+      </button>
+      {open && (
+        <span
+          ref={list}
+          role="listbox"
+          aria-label={label}
+          className={columns > 1 ? 'menu-list grid' : 'menu-list'}
+          style={{ '--columns': columns } as CSSProperties}
+          onKeyDown={keys}
+        >
+          {options.map((o) => (
+            <button
+              key={o.value}
+              type="button"
+              role="option"
+              aria-selected={o.value === value}
+              style={o.column ? { gridColumn: o.column } : undefined}
+              onClick={() => {
+                close()
+                if (o.value !== value) onChange(o.value)
+              }}
+            >
+              {o.label}
+              {o.detail && <small>{o.detail}</small>}
+            </button>
+          ))}
+        </span>
+      )}
+    </span>
+  )
+}
+
 export function SeasonStepper({
   season,
   seasons,
@@ -55,14 +166,13 @@ export function SeasonStepper({
   return (
     <div className="season">
       {step(seasons[i + 1], 'Previous season', '‹')}
-      <label>
-        <span className="sr-only">Season</span>
-        <select value={season} onChange={(e) => onChange(Number(e.target.value))}>
-          {seasons.map((s) => (
-            <option key={s}>{s}</option>
-          ))}
-        </select>
-      </label>
+      <Menu
+        label="Season"
+        columns={10}
+        value={season}
+        options={yearGrid(seasons)}
+        onChange={onChange}
+      />
       {step(seasons[i - 1], 'Next season', '›')}
     </div>
   )

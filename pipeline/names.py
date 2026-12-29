@@ -54,6 +54,9 @@ EVENT_SHORT: dict[str, str] = {
     "San Marino": "San Marino",
     "Pacific": "Pacific",
     "Argentine": "Argentina",
+    "Moroccan": "Morocco",
+    "Swedish": "Sweden",
+    "Swiss": "Switzerland",
     "South African": "South Africa",
     "Luxembourg": "Luxembourg",
 }

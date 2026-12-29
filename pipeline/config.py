@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 INGEST_SEASONS: list[int] = list(range(2020, 2027))  # race data from FastF1
-LEADERBOARD_SEASONS: list[int] = list(range(1980, 2027))
+LEADERBOARD_SEASONS: list[int] = list(range(1950, 2027))
 CURRENT_SEASON: int = 2026
 DEFAULT_TEAM_COLOR: str = "#888888"
 
@@ -18,16 +18,43 @@ FORMULA15_TEAMS: list[str] = [
     "McLaren",
 ]
 
-# Drivers' championship dropped-scores (constructors counted all from 1979+).
-# 1981–1990: best 11 overall. 1980: best 5 from each half of a 14-race season.
-DRIVERS_BEST_N_RESULTS: dict[int, int] = {year: 11 for year in range(1981, 1991)}
+# Drivers' championship dropped-scores: best N results over the whole season...
+DRIVERS_BEST_N_RESULTS: dict[int, int] = {
+    **{year: 4 for year in range(1950, 1954)},
+    **{year: 5 for year in (1954, 1955, 1956, 1957, 1959, 1961, 1962, 1966)},
+    **{year: 6 for year in (1958, 1960, 1963, 1964, 1965)},
+    **{year: 11 for year in range(1981, 1991)},
+}
+# ...or from each part of it.
 # year -> (first_half_race_count, best_from_first, best_from_second)
 DRIVERS_SPLIT_BEST_N: dict[int, tuple[int, int, int]] = {
+    1967: (6, 5, 4),
+    1968: (6, 5, 5),
+    1969: (6, 5, 4),
+    1970: (7, 6, 5),
+    1971: (6, 5, 4),
+    1972: (6, 5, 5),
+    1973: (8, 7, 6),
+    1974: (8, 7, 6),
+    1975: (7, 6, 6),
+    1976: (8, 7, 7),
+    1977: (9, 8, 7),
+    1978: (8, 7, 7),
+    1979: (7, 4, 4),
     1980: (7, 5, 5),  # best 5 of first 7 + best 5 of last 7
 }
 
+# The Constructors' Championship began in 1958. Until 1978 only a team's best car scored,
+# under the same dropped-score rule as the drivers.
+CONSTRUCTORS_START: int = 1958
+CONSTRUCTORS_BEST_CAR_UNTIL: int = 1978
+CONSTRUCTORS_RACE_POINTS: dict[int, list[int]] = {1961: [8, 6, 4, 3, 2, 1]}
+
 # Season notes shown under the championship chart (half points, DSQs, etc.).
 CHAMPIONSHIP_NOTES: dict[int, list[str]] = {
+    1975: [
+        "Spain and Austria: half points awarded after both races were stopped early.",
+    ],
     1983: [
         "Brazil: Keke Rosberg was disqualified from second place and nobody was promoted, so it was never awarded.",
     ],
@@ -196,6 +223,32 @@ TEAM_COLORS: dict[str, str] = {
     "Lesovsky": "#BFA06A",
     "Deidt": "#6F9BD1",
     "Phillips": "#C98B6B",
+    "HWM": "#2E8B57",
+    "ERA": "#2E8B57",
+    "Alta": "#2E8B57",
+    "Frazer Nash": "#2E8B57",
+    "Cooper-Alfa Romeo": "#1F7A4D",
+    "Cooper-Ferrari": "#1F7A4D",
+    "BRP": "#8FC1A9",
+    "Brabham-Alfa Romeo": "#C8102E",
+    "March-Alfa Romeo": "#009639",
+    "Simca": "#5AA9E6",
+    "Veritas": "#C9CDD2",
+    "AFM": "#C9CDD2",
+    "OSCA": "#B5122B",
+    "De Tomaso": "#B5122B",
+    "De Tomaso-Alfa Romeo": "#B5122B",
+    "De Tomaso-Osca": "#B5122B",
+    "LDS-Alfa Romeo": "#2E8B57",
+    "Eagle-Climax": "#3B5BA5",
+    "Embassy Hill": "#F4F4F4",
+    "Iso Marlboro": "#E03A3E",
+    "Parnelli": "#D9D9D9",
+    "Shadow-Matra": "#000000",
+    "Marchese": "#888888",
+    "Schroeder": "#A9907A",
+    "Kojima": "#3A3A3A",
+    "Merzario": "#B5122B",
     # 1980s extras
     "Toleman": "#FFD700",
     "Spirit": "#FFFFFF",
